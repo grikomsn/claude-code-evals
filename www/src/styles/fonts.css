@@ -1,0 +1,21 @@
+/* Self-hosted through @fontsource, so a visit sends nothing to a font service. */
+@import '@fontsource-variable/archivo/wght.css';
+@import '@fontsource/barlow-condensed/latin-500.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
+@import '@fontsource/league-gothic/latin-400.css';
+@import '@fontsource/share-tech-mono/latin-400.css';
+@import '@fontsource/newsreader/latin-700.css';
+@import './mincho.css';
+
+:root {
+  --eva-mincho: 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif;
+  --eva-telop: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --eva-display: 'League Gothic', 'Arial Narrow', sans-serif;
+  --eva-serif: 'Newsreader', Georgia, serif;
+  --eva-mono: 'Share Tech Mono', ui-monospace, monospace;
+  --eva-wide: 'Archivo Variable', system-ui, sans-serif;
+  /* Only the Modern and Mono themes and the logic-flow listing use these; the site uses neither. */
+  --eva-type: ui-monospace, monospace;
+  --eva-geist: system-ui, sans-serif;
+  --eva-geist-mono: ui-monospace, monospace;
+}

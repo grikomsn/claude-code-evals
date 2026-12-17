@@ -1,0 +1,21 @@
+{
+  "title": "Reasoning effort missing from the model picker",
+  "repo": "grikomsn/openai-oauth-copilot-chat",
+  "fix": "ed62577",
+  "visibility": "public",
+  "setup": [
+    [
+      "npm",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ]
+  ],
+  "typecheck": "node node_modules/typescript/bin/tsc -p ./",
+  "test": "node --test \"out/**/*.test.js\"",
+  "test_paths": [
+    "src/**/*.test.ts",
+    "test/**"
+  ]
+}

@@ -1,0 +1,48 @@
+---
+layout: '@/layouts/Docs.astro'
+title: How it works
+description: A merged fix goes back to the state before it, a model redoes it in Claude Code, and hidden tests judge the result.
+---
+import RepoFile from '@/components/site/RepoFile.astro';
+import { references, results } from '@/lib/data';
+import { list } from '@/lib/format';
+
+## 1. Take a merged fix
+
+A task is a fix or feature that was merged together with tests. The harness exports the commit before it into a fresh repo with a single commit, so the answer isn't in the git history.
+
+Before any model runs, every task is validated: its tests must fail on the old code and pass with the real fix.
+
+## 2. Ask for it
+
+The prompt is what I would normally type. It describes the symptom and the expected behaviour well enough for the hidden tests to be fair, without giving away the solution or the tests.
+
+Every model gets the same prompt, effort, tools, time limit and Claude Code version. Runs are unattended, in a sandbox without network access, and the models take turns in random order.
+
+## 3. Score it
+
+After the model exits, its result is copied to a clean tree. The fix's own tests and some hidden ones go on top. A run passes when:
+
+- the type check passes,
+- the deciding tests pass, and
+- nothing that works with the real fix is broken.
+
+Rate limits, server errors and provider timeouts are kept apart from model failures. They are retried once and counted.
+
+## 4. Compare
+
+The rule was written down before the full run, so the results couldn't shape it:
+
+1. Rank the candidates by pass rate over all runs.
+2. A lead only counts if the 90% interval of a paired bootstrap over tasks excludes zero. Candidates that can't be told apart from the best one are compared by cost per solved task, then time.
+3. {list(references.map((e) => e.label))} is the reference, not a candidate.
+
+## Cost
+
+Claude Code's own cost figure is wrong for these models: one run it put at $0.092 comes to about $0.010 at list prices. So cost is worked out from token counts and the prices in <RepoFile path="prices.json" />. On ai&, that matched the provider's request log exactly for the run I checked.
+
+{list(references.map((e) => e.label))} runs on a Claude subscription, so it has no price per run. The site shows “Claude plan” instead of a number.
+
+## Where the numbers come from
+
+This site is built from one file, `data/{results.name}.json`. It holds every run: result, failed tests, tokens, cost and time. Its `status` says whether the numbers are preliminary or final. Transcripts are never published.

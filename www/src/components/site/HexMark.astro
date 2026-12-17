@@ -1,0 +1,23 @@
+---
+/** One run inside an <svg>. Shape carries the result as well as colour: filled, crossed, or dashed. */
+import { hexagon, type Mark } from './hex';
+interface Props { x: number; y: number; mark: Mark; title?: string }
+const { x, y, mark, title } = Astro.props;
+const c = 1.7;
+---
+<g class="hex" data-mark={mark}>
+  {title && <title>{title}</title>}
+  <polygon points={hexagon(x, y, mark === 'pass' ? 0.91 : 0.85)} />
+  {(mark === 'fail' || mark === 'check') && (
+    <path d={mark === 'fail' ? `M${x - c} ${y - c}l${2 * c} ${2 * c}M${x + c} ${y - c}l${-2 * c} ${2 * c}` : `M${x} ${y - 2}v2.4M${x} ${y + 1.6}v.4`} />
+  )}
+</g>
+
+<style>
+  .hex polygon { fill: var(--eu-mint); }
+  .hex path { fill: none; stroke: var(--fail); stroke-width: 0.9; stroke-linecap: square; }
+  .hex[data-mark='fail'] polygon { fill: var(--fail-ground); stroke: var(--fail); stroke-width: 0.6; }
+  .hex[data-mark='check'] polygon { fill: var(--eu-accent); }
+  .hex[data-mark='check'] path { stroke: #060405; }
+  .hex[data-mark='missing'] polygon { fill: none; stroke: var(--eu-muted); stroke-width: 0.35; stroke-dasharray: 1 1; }
+</style>

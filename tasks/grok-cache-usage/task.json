@@ -1,0 +1,26 @@
+{
+  "title": "Count cached tokens in usage",
+  "repo": "grikomsn/grok-copilot-chat",
+  "fix": "8d3c4e3",
+  "visibility": "public",
+  "setup": [
+    [
+      "npm",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ]
+  ],
+  "typecheck": "node node_modules/typescript/bin/tsc -p ./",
+  "test": "node --test \"out/**/*.test.js\"",
+  "test_paths": [
+    "src/**/*.test.ts",
+    "test/**"
+  ],
+  "omit_upstream_tests": [
+    "src/provider/prompt-cache.test.ts"
+  ],
+  "score_localhost": true,
+  "notes": "The Chat Completions cache header from the fix is not asked for."
+}

@@ -1,0 +1,19 @@
+{
+  "apiKeyHelper": "cat ~/.config/aiand/api-key",
+  "disableClaudeAiConnectors": true,
+  "env": { "ANTHROPIC_BASE_URL": "https://api.aiand.com" },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "env | sed -nE 's/^(ANTHROPIC_BASE_URL|ANTHROPIC_DEFAULT_[A-Z_]+)=.*/unset \\1/p' >> \"$CLAUDE_ENV_FILE\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "model": "sonnet"
+}

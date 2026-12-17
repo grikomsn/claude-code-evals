@@ -1,0 +1,81 @@
+{
+  "unit": "USD per 1M tokens",
+  "models": {
+    "aiand/deepseek-ai/deepseek-v4.1-flash-1214": {
+      "input": 0.3,
+      "cached_input": 0.02,
+      "output": 0.6,
+      "source": "GET https://api.aiand.com/v1/models",
+      "checked": "2026-12-17",
+      "confirmed": true
+    },
+    "aiand/deepseek-ai/deepseek-v4-pro-0813": {
+      "input": 1.0,
+      "cached_input": 0.25,
+      "output": 2.5,
+      "source": "GET https://api.aiand.com/v1/models",
+      "checked": "2026-12-17",
+      "confirmed": true
+    },
+    "aiand/zai-org/glm-5.3-flash": {
+      "input": 0.15,
+      "cached_input": 0.03,
+      "output": 0.5,
+      "source": "GET https://api.aiand.com/v1/models",
+      "checked": "2026-12-17",
+      "confirmed": true
+    },
+    "aiand/deepseek-ai/deepseek-v4.1-flash-1017": {
+      "input": 0.3,
+      "cached_input": 0.02,
+      "output": 0.6,
+      "source": "GET https://api.aiand.com/v1/models",
+      "checked": "2026-12-17",
+      "confirmed": true
+    },
+    "aiand/zai-org/glm-5.3": {
+      "input": 1.0,
+      "cached_input": 0.3,
+      "output": 4.0,
+      "source": "GET https://api.aiand.com/v1/models",
+      "checked": "2026-12-17",
+      "confirmed": true
+    },
+    "aiand/moonshotai/kimi-k3.1-pro": {
+      "input": 2.0,
+      "cached_input": 0.2,
+      "output": 10.0,
+      "source": "GET https://api.aiand.com/v1/models",
+      "checked": "2026-12-17",
+      "confirmed": true
+    },
+    "inco/deepseek-v4.1-flash:fast": {
+      "input": 0.6,
+      "cached_input": 0.012,
+      "output": 2.4,
+      "source": "GET https://api.inco.ai/v1/models",
+      "checked": "2026-12-17",
+      "confirmed": true
+    },
+    "inco/kimi-k3.1-pro:standard": {
+      "input": 2.0,
+      "cached_input": 0.2,
+      "output": 10.0,
+      "source": "GET https://api.inco.ai/v1/models",
+      "checked": "2026-12-17",
+      "confirmed": true
+    },
+    "inco/glm-5.3-flash:fast": {
+      "input": 0.3,
+      "cached_input": 0.06,
+      "output": 1.0,
+      "source": "GET https://api.inco.ai/v1/models",
+      "checked": "2026-12-17",
+      "confirmed": true
+    }
+  },
+  "notes": [
+    "ai&: its pricing page (https://docs.aiand.com/models/pricing/) points to GET /v1/models for prices. All 12 ai& pilot runs on 2026-12-17 were billed exactly as computed.",
+    "Inco: list prices from its catalogue. Not checked against a bill."
+  ]
+}

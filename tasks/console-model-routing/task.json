@@ -1,0 +1,26 @@
+{
+  "title": "Route each model to the right endpoint",
+  "repo": "grikomsn/pi-provider-opencode-console",
+  "fix": "3b7795e",
+  "visibility": "public",
+  "setup": [
+    [
+      "npm",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ]
+  ],
+  "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+  "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts",
+  "test_paths": [
+    "test/**"
+  ],
+  "score_localhost": true,
+  "reviewed_fixtures": [
+    "test/auth.test.ts",
+    "test/commands.test.ts",
+    "test/index.test.ts"
+  ]
+}

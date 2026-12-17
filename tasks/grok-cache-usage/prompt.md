@@ -1,0 +1,5 @@
+Copilot never shows cached or reasoning tokens for Grok models on the Responses API, and the prompt cache rarely hits.
+
+**Usage.** We only read the Chat Completions names. Responses reports them as `input_tokens_details.cached_tokens` and `output_tokens_details.reasoning_tokens`. Both the usage we pass to Copilot (`toProviderUsagePayload`, still in the OpenAI Chat Completions shape) and our own request record should include them. One quirk: sometimes xAI reports more cached tokens than input tokens, which means the input count leaves the cached ones out. In that case add them, so 4,142 input with 4,328 cached is 8,470 prompt tokens, and the total goes up to match.
+
+**Cache.** xAI wants a `prompt_cache_key` on Responses requests that stays the same for a conversation. Add one in `buildResponsesRequest`. It should depend on the model, the tools and the start of the conversation up to the first user message, so it doesn't change as the conversation grows, and it must not reveal any prompt text.

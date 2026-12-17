@@ -1,0 +1,55 @@
+---
+/** Task by entry: how many runs each model solved, as hexagons and as a number. */
+import HexMark from './HexMark.astro';
+import HexKey from './HexKey.astro';
+import { W, height, markOf } from './hex';
+import { entries, repeats, runsOf, tasks } from '@/lib/data';
+import { href } from '@/lib/site';
+const cell = (task: string, entry: string) => {
+  const runs = runsOf(task, entry);
+  return Array.from({ length: repeats(entry) }, (_, i) => markOf(runs[i]));
+};
+const missing = tasks.some((t) => entries.some((e) => cell(t.id, e.id).includes('missing')));
+---
+<HexKey missing={missing} />
+<table class="eu-table">
+  <caption class="sr-only">Runs solved per task and model</caption>
+  <thead>
+    <tr><th scope="col">Task</th>{entries.map((e) => <th scope="col">{e.label}</th>)}</tr>
+  </thead>
+  <tbody>
+    {tasks.map((t) => (
+      <tr>
+        <th scope="row"><a class="link" href={href(`/tasks/${t.id}/`)}>{t.title}</a></th>
+        {entries.map((e) => {
+          const [solved, runs] = t.solved[e.id] ?? [0, 0];
+          const marks = cell(t.id, e.id);
+          return (
+            <td>
+              <span class="cell">
+                <svg viewBox={`0 0 ${marks.length * W} ${height(1)}`} style={`--k:${marks.length}`} aria-hidden="true">
+                  {marks.map((m, i) => <HexMark x={(i + 0.5) * W} y={height(1) / 2} mark={m} />)}
+                </svg>
+                <span class="num">{solved}<span class="sr-only"> of </span><span aria-hidden="true">/</span>{runs}</span>
+              </span>
+            </td>
+          );
+        })}
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  table { table-layout: fixed; }
+  thead th:first-child { width: 30%; }
+  tbody th { font: 500 18px/1.25 var(--eva-telop) !important; letter-spacing: 0.02em; }
+  .cell { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  svg { display: block; width: calc(var(--k) * var(--hex, 20px)); height: auto; }
+  @media (max-width: 640px) {
+    thead th { font-size: 14px !important; letter-spacing: 0 !important; }
+    tbody th { font-size: 16px !important; }
+    svg { --hex: 15px; }
+    :is(th, td) { padding-inline: 5px !important; }
+  }
+</style>

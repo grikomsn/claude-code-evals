@@ -1,0 +1,33 @@
+---
+layout: '@/layouts/Docs.astro'
+title: Safety
+description: Models run without anyone watching, so they are confined first and the confinement is tested.
+---
+import { href } from '@/lib/site';
+
+## What a run may not do
+
+- write outside its own work directory
+- read the source checkouts or credential files
+- use the network, apart from the model's API
+
+## The probe
+
+```shell
+python3 evals.py probe
+```
+
+`probe` drives the real `claude` with a scripted fake model that tries to read keys, write outside its folder, reach the network and talk to other apps. It spends no tokens. `run` refuses to start until the probe is clean for your Claude Code version.
+
+The probe only covers the paths it knows about, so add your own to `local.json`.
+
+## Your keys and tokens
+
+- Keep the SessionStart hook in the provider settings file. Without it, a nested `claude` sends your claude.ai token to the provider.
+- Every exported source tree is checked for credentials before a model sees it.
+
+## What to publish
+
+`results/` contains full transcripts with local paths. Git ignores it, so keep it that way and share `data/` instead.
+
+Next to these rules, there are limits to what the results can say. Those are on <a href={href('/docs/limits/')}>Known limits</a>.

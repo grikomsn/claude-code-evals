@@ -1,0 +1,93 @@
+---
+import '@/styles/global.css';
+import { EvaShell } from '@/components/evangelion/shell';
+import { EvaStatusPlate } from '@/components/evangelion/sync/status-plate';
+import { date } from '@/lib/format';
+import { isFinal, results } from '@/lib/data';
+import { href, site } from '@/lib/site';
+
+interface Props { title?: string; description: string }
+const { title, description } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const nav = [
+  { path: '/results/', label: 'Results' },
+  { path: '/tasks/', label: 'Tasks' },
+  { path: '/docs/', label: 'Docs' },
+];
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#060405" />
+    <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+    {canonical && <link rel="canonical" href={canonical} />}
+  </head>
+  <body>
+    {/* One server-rendered shell for the whole page gives every island its tokens through CSS. React
+        context can't cross into an island, so one that calls useEvaTheme() needs its own provider;
+        without it the hook returns "original", which is the theme used here. */}
+    <EvaShell theme="original" postProcessing={false}>
+      <a class="skip" href="#main">Skip to content</a>
+      <header>
+        <div class="wrap bar">
+          <a class="brand" href={href('/')}>
+            <svg viewBox="0 0 10 11.55" width="20" height="23" aria-hidden="true"><polygon points="5,0 10,2.89 10,8.66 5,11.55 0,8.66 0,2.89" /></svg>
+            {site.name}
+          </a>
+          <nav aria-label="Main">
+            {nav.map((n) => <a href={href(n.path)} aria-current={here.startsWith(href(n.path)) ? 'page' : undefined}>{n.label}</a>)}
+            {site.repoUrl && <a href={site.repoUrl}>Source</a>}
+          </nav>
+        </div>
+      </header>
+      {!isFinal && (
+        <aside class="prelim" aria-label="Data status">
+          <div class="wrap">
+            <EvaStatusPlate tone="warn" live={false} label={results.status} />
+            <p>These numbers will change: runs are still being added and tests corrected. Data from {date(results.exported)}.</p>
+          </div>
+        </aside>
+      )}
+      <main id="main" tabindex="-1"><slot /></main>
+      <footer>
+        <div class="wrap">
+          <p>By {site.author}. MIT licensed. No trackers.</p>
+          <p>
+            <a class="link" href={href('/data/full.json')}>Download the data</a>
+            <a class="link" href="https://www.ff.bio/ui/evangelion">Components by EVA-UI</a>
+            <a class="link" href={href('/licenses.txt')}>Font and code licences</a>
+          </p>
+        </div>
+      </footer>
+    </EvaShell>
+  </body>
+</html>
+
+<style>
+  header { border-bottom: 2px solid var(--eu-accent); }
+  .bar { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; gap: 0 24px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; color: var(--title); font: 700 21px/1 var(--eva-telop); letter-spacing: 0.02em; text-decoration: none; }
+  .brand polygon { fill: var(--eu-accent); }
+  nav { display: flex; margin-inline: -14px; }
+  nav a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; color: var(--eu-ink); font: 700 18px/1 var(--eva-telop); letter-spacing: 0.02em; text-decoration: none; }
+  nav a:hover { color: var(--eu-accent); }
+  nav a[aria-current] { background: var(--eu-accent); color: #060405; }
+  .prelim { position: relative; border-bottom: 2px solid var(--eu-accent); background: #1d0e03; }
+  .prelim::before { content: ''; display: block; height: 10px; background: repeating-linear-gradient(-58deg, #eaa626 0 13px, #47190d 13px 26px); }
+  .prelim .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding-block: 12px; }
+  .prelim p { flex: 1 1 260px; margin: 0; font-size: 16px; line-height: 1.4; }
+  .prelim :global(.eu-sync-plate)::first-letter { text-transform: uppercase; }
+  .prelim :global(.eu-sync-plate) { font-size: 18px; letter-spacing: 0.04em; }
+  main:focus { outline: none; }
+  footer { border-top: 2px solid var(--eu-accent); padding-block: 26px; color: var(--eu-muted); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; }
+  footer p { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; }
+</style>

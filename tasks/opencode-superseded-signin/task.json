@@ -1,0 +1,23 @@
+{
+  "title": "Sign-out that does not stick",
+  "repo": "grikomsn/opencode-copilot-chat",
+  "fix": "1d3a617",
+  "visibility": "public",
+  "setup": [
+    [
+      "npm",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ]
+  ],
+  "typecheck": "node node_modules/typescript/bin/tsc -p ./",
+  "test": "node --test \"out/**/*.test.js\"",
+  "test_paths": [
+    "src/**/*.test.ts",
+    "test/**"
+  ],
+  "omit_upstream_tests": [],
+  "notes": "Error wording checks removed; only rejection and stored state are checked."
+}

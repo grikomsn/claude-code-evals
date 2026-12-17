@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+@import './fonts.css';
+
+/* shadcn's colour names, pointed at EVA-UI's "original" palette, so `shadcn add` components match. */
+:root {
+  color-scheme: dark;
+  --background: #060405;
+  --foreground: #f4e8dc;
+  --card: #0b0607;
+  --card-foreground: #f4e8dc;
+  --popover: #0b0607;
+  --popover-foreground: #f4e8dc;
+  --primary: #f08724;
+  --primary-foreground: #060405;
+  --secondary: #12090a;
+  --secondary-foreground: #f4e8dc;
+  --muted: #12090a;
+  --muted-foreground: #b5aaa1;
+  --accent: #12090a;
+  --accent-foreground: #f08724;
+  --destructive: #ff6152;
+  --border: rgba(240, 135, 36, 0.5);
+  --input: rgba(240, 135, 36, 0.5);
+  --ring: #f4e8dc;
+  --radius: 0px;
+
+  /* This site's own additions. EVA-UI's alert red (#e31c18) is under 4.5:1 on black, so text and small
+     marks use a lighter step. */
+  --fail: #ff6152;
+  --fail-ground: #3a0d0a;
+  --title: #f7f3ec;
+  --prose: var(--eva-wide);
+  --gutter: clamp(16px, 4vw, 48px);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+}
+
+html { scroll-padding-top: 24px; }
+body { margin: 0; background: var(--background); }
+astro-island, astro-slot, astro-static-slot { display: contents; }
+
+.eu-shell { font: 400 17px/1.6 var(--prose); --eu-muted: #b5aaa1; }
+.eu-shell main { flex: 1; width: 100%; }
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Type roles */
+.title {
+  /* A title card: heavy serif, squeezed. The box is widened by the same factor so lines still fill it. */
+  width: calc(100% / 0.8);
+  transform: scaleX(0.8);
+  transform-origin: left top;
+  margin: 0;
+  color: var(--title);
+  font: 700 clamp(46px, 7vw, 84px)/0.94 var(--eva-serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.h2 {
+  margin: 0;
+  color: var(--title);
+  font: 700 clamp(28px, 3.4vw, 38px)/1.05 var(--eva-telop);
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+.h3 { margin: 0; color: var(--eu-accent); font: 700 20px/1.2 var(--eva-telop); letter-spacing: 0.02em; }
+.lede { max-width: 62ch; margin: 0; color: var(--eu-ink); text-wrap: pretty; }
+.small { color: var(--eu-muted); font-size: 15px; line-height: 1.5; }
+.label { color: var(--eu-accent); font: 700 16px/1.15 var(--eva-telop); letter-spacing: 0.03em; }
+.num { font-family: var(--eva-mono); font-variant-numeric: tabular-nums; }
+.kanji { color: var(--eu-accent); font: 800 1em/1 var(--eva-mincho); }
+code { font-family: var(--eva-mono); font-size: 1.02em; color: #ffc27d; overflow-wrap: anywhere; }
+
+.section { padding-block: clamp(40px, 6vw, 76px); border-top: 2px solid var(--eu-border); }
+.section > .wrap { display: grid; gap: 24px; }
+.section-head { display: grid; gap: 10px; }
+
+.link, .prose a {
+  color: var(--eu-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+.link:hover, .prose a:hover { color: var(--title); }
+.eu-shell :is(a, button, summary, [tabindex]):focus-visible { outline: 3px solid var(--title); outline-offset: 3px; }
+
+.skip { position: absolute; left: -9999px; z-index: 10; padding: 10px 16px; background: var(--eu-accent); color: #060405; font-weight: 700; }
+.skip:focus { left: 8px; top: 8px; }
+
+/* EVA-UI sizes its tables and controls for dense panels; these are the same pieces at reading size. */
+.eu-shell .eu-table { font: 400 16px/1.4 var(--prose); }
+.eu-shell .eu-table th { font-size: 16px; line-height: 1.15; letter-spacing: 0.03em; vertical-align: bottom; }
+.eu-shell .eu-table tbody th { background: none; border-bottom: 1px solid var(--eu-border-soft); color: var(--eu-ink); vertical-align: top; }
+.eu-shell .eu-table tbody tr:last-child th { border-bottom: 0; }
+.eu-shell .eu-table .r { text-align: right; }
+.eu-shell .eu-table td.r { font-family: var(--eva-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.eu-shell .eu-badge { font-size: 15px; letter-spacing: 0.04em; text-transform: none; white-space: normal; }
+.eu-shell .eu-badge[data-variant='emergency'] { border-color: var(--fail); color: var(--fail); box-shadow: none; }
+.eu-shell .eu-badge[data-variant='quiet'] { border-color: var(--eu-muted); color: var(--eu-ink); }
+.eu-shell .eu-btn { min-height: 44px; padding: 10px 18px; font-size: 17px; letter-spacing: 0.03em; text-transform: none; box-shadow: none; text-decoration: none; }
+
+/* Long-form text: the docs and the prompt notes */
+.prose > * { max-width: 68ch; }
+.prose > pre { max-width: 92ch; }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { margin-top: 2em; color: var(--title); font: 700 28px/1.15 var(--eva-telop); }
+.prose h3 { margin-top: 1.6em; color: var(--eu-accent); font: 700 21px/1.2 var(--eva-telop); }
+.prose > :first-child { margin-top: 0; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose ul { list-style: square; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: 0.5em; }
+.prose li::marker { color: var(--eu-accent); }
+.prose strong { color: var(--title); font-weight: 650; }
+.prose pre {
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 2px solid var(--eu-border);
+  background: var(--eu-surface) !important;
+  font: 400 15px/1.6 var(--eva-mono);
+}
+/* The Shiki theme dims comments below 4.5:1. */
+.prose pre span[style*="8B8B8B"] { color: var(--eu-muted) !important; }
+.prose pre code { color: inherit; font-size: inherit; overflow-wrap: normal; }
+
+@media (max-width: 640px) {
+  .eu-shell { font-size: 16px; }
+  .eu-shell .eu-table :is(th, td) { padding: 10px 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

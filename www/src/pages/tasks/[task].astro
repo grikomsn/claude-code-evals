@@ -1,0 +1,80 @@
+---
+import '@/styles/runs.css';
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/site/PageHead.astro';
+import HexMark from '@/components/site/HexMark.astro';
+import { RunList } from '@/components/site/RunList';
+import { W, height, markOf } from '@/components/site/hex';
+import { EvaStatTile } from '@/components/evangelion/sync/stat-tile';
+import { entries, repeats, runsOf, tasks, type TaskRow } from '@/lib/data';
+import { plural } from '@/lib/format';
+import { toRow } from '@/lib/rows';
+import { href } from '@/lib/site';
+
+export function getStaticPaths() {
+  return tasks.map((task, i) => ({ params: { task: task.id }, props: { task, before: tasks[i - 1], after: tasks[i + 1] } }));
+}
+interface Props { task: TaskRow; before?: TaskRow; after?: TaskRow }
+const { task, before, after } = Astro.props;
+const rows = entries.flatMap((e) => runsOf(task.id, e.id)).map(toRow);
+const failed = rows.filter((r) => !r.pass).length;
+---
+<Base title={task.title} description={`What the models were asked to do in ${task.repo}, and how each run went.`}>
+  <PageHead title={task.title}>
+    <p>
+      From <a class="link" href={`https://github.com/${task.repo}`}>{task.repo}</a>.{" "}
+      <a class="link" href={task.fix_url}>See the real fix</a> (commit <code>{task.fix.slice(0, 7)}</code>).
+    </p>
+    <p>{plural(task.deciding_tests, 'test')} {task.deciding_tests === 1 ? 'decides' : 'decide'} whether a run passes, along with the type check. Nothing that works with the real fix may break.</p>
+  </PageHead>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h2">Results</h2>
+      <ul class="tiles">
+        {entries.map((e) => {
+          const runs = runsOf(task.id, e.id);
+          const marks = Array.from({ length: repeats(e.id) }, (_, i) => markOf(runs[i]));
+          return (
+            <li>
+              <EvaStatTile label={e.label} value={String(runs.filter((r) => r.pass).length)} unit={`of ${plural(runs.length, 'run')}`} />
+              <svg viewBox={`0 0 ${marks.length * W} ${height(1)}`} style={`width:${marks.length * 30}px`} aria-hidden="true">
+                {marks.map((m, i) => <HexMark x={(i + 0.5) * W} y={height(1) / 2} mark={m} />)}
+              </svg>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h2">The prompt</h2>
+      <p class="prompt">{task.prompt}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h2">{failed ? `${failed} of ${plural(rows.length, 'run')} failed` : `All ${plural(rows.length, 'run')} passed`}</h2>
+      <RunList runs={rows} showTask={false} />
+    </div>
+  </section>
+
+  <nav class="wrap pager" aria-label="More tasks">
+    {before ? <a class="link" href={href(`/tasks/${before.id}/`)}>← {before.title}</a> : <span></span>}
+    {after && <a class="link" href={href(`/tasks/${after.id}/`)}>{after.title} →</a>}
+  </nav>
+</Base>
+
+<style>
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2px; margin: 0; padding: 2px; list-style: none; background: var(--eu-border); }
+  .tiles li { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding: 10px 14px 14px 4px; background: var(--eu-bg); }
+  .tiles svg { flex: none; margin-bottom: 8px; }
+  .tiles :global(.eu-sync-ro-k) { font-size: 18px; letter-spacing: 0.02em; }
+  .tiles :global(.eu-sync-ro-v b) { font-size: 56px; }
+  .tiles :global(.eu-sync-ro-v small) { margin-left: 6px; font-size: 18px; }
+  .prompt { max-width: 92ch; margin: 0; padding: 20px 22px; border: 2px solid var(--eu-border); background: var(--eu-surface); font: 400 16px/1.65 var(--eva-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-block: 28px; border-top: 2px solid var(--eu-border); }
+</style>

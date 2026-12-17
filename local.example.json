@@ -1,0 +1,8 @@
+{
+  "sources": "~/code",
+  "private_paths": ["~/code"],
+  "excluded_names": [],
+  "disabled_plugins": [],
+  "disabled_skills": [],
+  "blocked_commands": []
+}

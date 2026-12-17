@@ -1,0 +1,19 @@
+{
+  "retired": "Pilot only. Every entry passed; opencode-tool-identity is the harder version.",
+  "title": "Parallel tool calls cut off",
+  "repo": "grikomsn/opencode-copilot-chat",
+  "fix": "00e6c7a",
+  "visibility": "public",
+  "setup": [["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"]],
+  "typecheck": "node node_modules/typescript/bin/tsc -p ./",
+  "test": "node --test \"out/**/*.test.js\"",
+  "test_paths": ["src/**/*.test.ts", "test/**"],
+  "omit_upstream_tests": ["src/transport/sse.test.ts"],
+  "omit_reason": "It imports validateStreamCompletion, a name only the fix knows. hidden/ keeps the parent file plus the fix's parser tests; the stream-truncation half of the fix is not asked for or scored.",
+  "must_pass": [
+    "hidden: parallel Responses tool calls are emitted one by one as each completes",
+    "hidden: a finished message item leaves streaming tool calls alone",
+    "hidden: an incomplete sibling stays pending and is emitted once complete",
+    "hidden: chat tool deltas without an index are joined by tool id"
+  ]
+}

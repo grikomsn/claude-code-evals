@@ -1,0 +1,22 @@
+{
+  "title": "Keep batches of tool calls intact",
+  "repo": "grikomsn/ollama-cloud-copilot-chat",
+  "fix": "eac2cfe",
+  "visibility": "public",
+  "setup": [
+    [
+      "npm",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ]
+  ],
+  "typecheck": "node node_modules/typescript/bin/tsc -p ./",
+  "test": "node --test \"out/**/*.test.js\"",
+  "test_paths": [
+    "src/**/*.test.ts",
+    "test/**"
+  ],
+  "notes": "Exact instruction and diagnostic wording not checked."
+}

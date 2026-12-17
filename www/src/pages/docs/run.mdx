@@ -1,0 +1,46 @@
+---
+layout: '@/layouts/Docs.astro'
+title: Run it
+description: What you need, the commands in order, and how to connect a provider.
+---
+import RepoFile from '@/components/site/RepoFile.astro';
+import { href } from '@/lib/site';
+
+## What you need
+
+- macOS on Apple silicon. Runs rely on APFS clones and `sandbox-exec`.
+- Claude Code, Python 3, Node, Bun and `git`.
+
+The harness has no Python dependencies.
+
+## Connect a provider
+
+Each provider needs two files:
+
+- an API key in `~/.config/PROVIDER/api-key`
+- a Claude Code settings file at `~/.claude/settings.PROVIDER.json`
+
+<RepoFile path="settings.example.json" /> shows a settings file for ai&.
+
+**Keep its SessionStart hook.** Without it, a nested `claude` sends your claude.ai token to the provider.
+
+The Opus entry uses your normal Claude login. The models to compare are in <RepoFile path="entries.json" />.
+
+## Commands
+
+Run these from the root of the repo:
+
+```shell
+cp local.example.json local.json   # your folders to keep out of reach
+python3 evals.py prepare           # clones the source repos, installs dependencies
+python3 evals.py validate          # fails on the old code, passes with the fix
+python3 evals.py probe             # proves the sandbox holds, spends no tokens
+python3 evals.py run --name mine --tasks pi-corrupt-catalog --budget 2
+python3 evals.py stats mine
+```
+
+`run` won't start until `probe` is clean for your version of Claude Code. <a href={href('/docs/safety/')}>Safety</a> explains why.
+
+## Share the results
+
+`python3 evals.py export NAME` writes `data/NAME.json`, the only result file meant to be published. Keep `results/` to yourself: it holds full transcripts with local paths.

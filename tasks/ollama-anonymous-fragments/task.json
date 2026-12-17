@@ -1,0 +1,22 @@
+{
+  "title": "Join tool call fragments without ids",
+  "repo": "grikomsn/ollama-cloud-copilot-chat",
+  "fix": "98548ab",
+  "visibility": "public",
+  "setup": [
+    [
+      "npm",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ]
+  ],
+  "typecheck": "node node_modules/typescript/bin/tsc -p ./",
+  "test": "node --test \"out/**/*.test.js\"",
+  "test_paths": [
+    "src/**/*.test.ts",
+    "test/**"
+  ],
+  "notes": "Either existing ambiguity message is accepted. Changed after the full bench started: the case \"index pending, then a new id plus the same index in one event\" was removed, because the prompt can be read both ways and every failing run, Opus included, read it the same way."
+}

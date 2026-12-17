@@ -1,0 +1,29 @@
+{
+  "title": "Repair live model discovery",
+  "repo": "grikomsn/pi-provider-poolside",
+  "fix": "8c41bf6",
+  "visibility": "public",
+  "setup": [
+    [
+      "npm",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ]
+  ],
+  "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+  "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts",
+  "test_paths": [
+    "test/**"
+  ],
+  "base_files_from_fix": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "omit_upstream_tests": [
+    "test/store.test.ts"
+  ],
+  "score_localhost": true,
+  "notes": "Dependencies come from the fix, since a model cannot install them offline. Retry and store helpers are checked through fetchModels and registration. Changed after the full bench started: seeded rows may have defaults filled in, and provider.test.ts is no longer type checked, because it assumes one way of typing the model list that the prompt does not ask for."
+}

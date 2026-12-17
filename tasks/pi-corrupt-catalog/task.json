@@ -1,0 +1,20 @@
+{
+  "title": "Survive a corrupt saved catalogue",
+  "repo": "grikomsn/pi-provider-opencode-console",
+  "fix": "520c63a",
+  "visibility": "public",
+  "setup": [["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"]],
+  "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+  "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts",
+  "test_paths": ["test/**"],
+  "omit_upstream_tests": ["test/store.test.ts"],
+  "omit_reason": "It imports usablePersistedModels, a name only the fix knows. hidden/ checks the same rows through readPersistedProviderModels and refreshModels.",
+  "reviewed_fixtures": ["test/auth.test.ts", "test/commands.test.ts", "test/index.test.ts"],
+  "score_localhost": true,
+  "must_pass": [
+    "corrupt persisted rows never make pi's registration or cache-only refresh throw",
+    "hidden: a store that starts with a byte-order mark is read",
+    "hidden: rows with an unusable id, api or baseUrl are dropped",
+    "hidden: only chat rows are kept"
+  ]
+}

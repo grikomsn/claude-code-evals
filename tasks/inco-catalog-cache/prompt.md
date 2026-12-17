@@ -1,0 +1,7 @@
+Two problems with the model catalog in this pi provider.
+
+**Cache location.** We build the cache folder by hand from `PI_CODING_AGENT_DIR`, and it doesn't match what pi does. With `PI_CODING_AGENT_DIR=""` we write `cache/pi-provider-inco` into whatever folder pi was started in, and `PI_CODING_AGENT_DIR=~/x` creates a folder literally called `~`. Use pi's own agent directory lookup, and look it up each time the cache is read or written, not once when the provider is created. Loading our module shouldn't load the pi host package; import it lazily like we already do for the stored credential.
+
+**Retries in `fetchCatalog`.** It retries 429 and 5xx but gives up on the first connection failure. Connection failures ("fetch failed", ECONNRESET, ECONNREFUSED, EAI_AGAIN, socket hang up and so on, sometimes only visible in the error's `cause` chain) should be retried too, three attempts in total, then surface the last error. Don't retry when the caller aborted or on timeouts, and don't retry a refused redirect: that shows up as "fetch failed" caused by "unexpected redirect".
+
+Retries should also honour `Retry-After`, in seconds or as a date, capped at 5 seconds; `0` or a past date means right away. Anything malformed, including negative numbers, falls back to the current backoff. Release the response body before retrying, and an abort during the wait should end it immediately. The 10 second limit on the whole thing stays.

@@ -1,0 +1,40 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/site/PageHead.astro';
+import { entries, repos, runsOf, tasks } from '@/lib/data';
+import { plural } from '@/lib/format';
+import { href } from '@/lib/site';
+const solved = (id: string) => runsOf(id).filter((r) => r.pass).length;
+---
+<Base title="Tasks" description={`The ${tasks.length} merged fixes and features the models were asked to redo.`}>
+  <PageHead title="Tasks" kanji="課題" row>
+    <p>Each one is a fix or feature I had already merged, from {repos.length} public repos. Before any model ran, its tests had to fail on the old code and pass with the real fix.</p>
+    <p class="small">Hardest first, counting the runs of all {entries.length} models.</p>
+  </PageHead>
+  <div class="wrap">
+    <ol>
+      {tasks.map((t) => (
+        <li>
+          <a href={href(`/tasks/${t.id}/`)}>
+            <span class="name">{t.title}</span>
+            <span class="repo num">{t.repo}</span>
+            <span class="score"><b>{solved(t.id)}</b> of {plural(runsOf(t.id).length, 'run')} solved</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>
+
+<style>
+  ol { margin: 0 0 clamp(40px, 6vw, 76px); padding: 0; list-style: none; border-top: 2px solid var(--eu-border); }
+  li { border-bottom: 1px solid var(--eu-border-soft); }
+  a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) 170px; gap: 2px 24px; align-items: baseline; padding: 16px 12px; color: var(--eu-ink); text-decoration: none; }
+  a:hover { background: var(--eu-accent); color: #060405; }
+  a:hover * { color: inherit; }
+  .name { color: var(--title); font: 700 23px/1.2 var(--eva-telop); overflow-wrap: anywhere; }
+  .repo { color: var(--eu-muted); font-size: 16px; overflow-wrap: anywhere; }
+  .score { font-size: 16px; }
+  .score b { color: var(--title); }
+  @media (max-width: 760px) { a { grid-template-columns: minmax(0, 1fr); padding-inline: 4px; } }
+</style>

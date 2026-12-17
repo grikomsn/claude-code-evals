@@ -1,0 +1,3 @@
+With some Inco models, Copilot Chat shows a separate "Thought" bubble for almost every bit of reasoning, and long reasoning looks cut off mid-sentence. Copilot only merges a thinking part with the one right before it, and these models send usage updates in the middle of their reasoning, which we report as data parts in between.
+
+While reasoning is streaming, hold the usage parts back and report them, all of them and in order, right after the part that marks the reasoning as done, so before the answer text or tool calls that ended it. Usage that arrives when no reasoning is open is still reported immediately. Our own usage tracking (the `onUsage` callback) shouldn't wait.

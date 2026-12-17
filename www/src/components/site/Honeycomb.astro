@@ -1,0 +1,62 @@
+---
+/** Every run as one hexagon: a strip per entry, a zigzag column per task. */
+import HexMark from './HexMark.astro';
+import HexKey from './HexKey.astro';
+import { W, center, height, markOf, MARK_LABEL } from './hex';
+import { entries, repeats, runsOf, tasks } from '@/lib/data';
+import { href } from '@/lib/site';
+
+const width = (tasks.length + 0.5) * W;
+const strips = entries.map((e) => {
+  const rows = repeats(e.id);
+  const cells = tasks.flatMap((t, col) => {
+    const runs = runsOf(t.id, e.id);
+    return Array.from({ length: rows }, (_, row) => ({ ...center(col, row), mark: markOf(runs[row]), task: t.title }));
+  });
+  return { e, rows, cells };
+});
+const missing = strips.some((s) => s.cells.some((c) => c.mark === 'missing'));
+---
+<figure class="comb">
+  {strips.map(({ e, rows, cells }) => (
+    <div class="strip" data-reference={e.reference || undefined}>
+      <div class="who">
+        <span class="name">{e.label}</span>
+        <span class="small">{e.solved} of {e.runs} runs solved{e.reference && ', reference'}</span>
+      </div>
+      <svg viewBox={`0 0 ${width} ${height(rows)}`} role="img" aria-label={`${e.label}: ${e.solved} of ${e.runs} runs solved`}>
+        {cells.map((c) => <HexMark x={c.x} y={c.y} mark={c.mark} title={`${c.task}: ${MARK_LABEL[c.mark].toLowerCase()}`} />)}
+      </svg>
+    </div>
+  ))}
+  <div class="strip names">
+    <div></div>
+    <ul style={`--n:${tasks.length}`}>
+      {tasks.map((t, i) => <li style={`--i:${i}`}><a href={href(`/tasks/${t.id}/`)}>{t.title}</a></li>)}
+    </ul>
+  </div>
+  <figcaption>
+    <HexKey missing={missing} />
+    <p class="small">One hexagon is one run and each column is a task, hardest on the left.</p>
+  </figcaption>
+</figure>
+
+<style>
+  .comb { display: grid; gap: 18px; margin: 0; }
+  .strip { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 28px; align-items: center; }
+  .strip svg { display: block; width: 100%; height: auto; }
+  .strip[data-reference] { padding-top: 18px; border-top: 1px solid var(--eu-border-soft); }
+  .who { display: grid; gap: 2px; }
+  .name { color: var(--title); font: 700 23px/1.1 var(--eva-telop); }
+  .names ul { position: relative; height: 158px; margin: 0; padding: 0; list-style: none; }
+  .names li { position: absolute; top: 0; left: calc((var(--i) + 0.5) / (var(--n) + 0.5) * 100%); transform: rotate(52deg); transform-origin: left top; }
+  .names a { display: block; padding: 3px 4px; color: var(--eu-muted); font: 500 15px/1.1 var(--eva-telop); letter-spacing: 0.02em; white-space: nowrap; }
+  .names a:hover { color: var(--title); text-decoration: underline; }
+  figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; }
+  figcaption p { margin: 0; }
+  @media (max-width: 860px) {
+    .strip { grid-template-columns: minmax(0, 1fr); }
+    .who { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+    .names { display: none; }
+  }
+</style>

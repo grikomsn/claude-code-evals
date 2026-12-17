@@ -1,0 +1,7 @@
+---
+/** A file in the repo: a link once site.repoUrl is set, its name until then. */
+import { repoFile } from '@/lib/site';
+const { path } = Astro.props as { path: string };
+const url = repoFile(path);
+---
+{url ? <a href={url}><code>{path}</code></a> : <code>{path}</code>}

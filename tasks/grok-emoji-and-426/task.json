@@ -1,0 +1,26 @@
+{
+  "title": "Broken emoji and HTTP 426 errors",
+  "repo": "grikomsn/grok-copilot-chat",
+  "fix": "a1ba12b",
+  "visibility": "public",
+  "setup": [
+    [
+      "npm",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ]
+  ],
+  "typecheck": "node node_modules/typescript/bin/tsc -p ./",
+  "test": "node --test \"out/**/*.test.js\"",
+  "test_paths": [
+    "src/**/*.test.ts",
+    "test/**"
+  ],
+  "omit_upstream_tests": [
+    "src/transport/unicode.test.ts"
+  ],
+  "score_localhost": true,
+  "notes": "Replacement in the final request body (tool schemas) is asked for but not scored; check it in review."
+}

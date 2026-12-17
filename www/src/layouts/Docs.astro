@@ -1,0 +1,37 @@
+---
+import Base from './Base.astro';
+import PageHead from '@/components/site/PageHead.astro';
+import { docs, href } from '@/lib/site';
+interface Props { frontmatter: { title: string; description: string } }
+const { frontmatter } = Astro.props;
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const i = docs.findIndex((d) => href(d.path) === here);
+const next = docs[i + 1];
+---
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <PageHead title={frontmatter.title} kanji="手引" row><p>{frontmatter.description}</p></PageHead>
+  <div class="wrap docs">
+    <nav aria-label="Docs">
+      {docs.map((d) => <a href={href(d.path)} aria-current={href(d.path) === here ? 'page' : undefined}>{d.title}</a>)}
+    </nav>
+    <div>
+      <article class="prose"><slot /></article>
+      {next && <p class="next">Next: <a class="link" href={href(next.path)}>{next.title}</a></p>}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .docs { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px 56px; padding-block: 36px clamp(48px, 7vw, 88px); }
+  .docs::before { content: ''; grid-column: 1 / -1; margin-top: -36px; border-top: 2px solid var(--eu-border); }
+  nav { display: grid; align-content: start; }
+  nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-left: 3px solid var(--eu-border-soft); color: var(--eu-ink); font: 700 18px/1.1 var(--eva-telop); letter-spacing: 0.02em; text-decoration: none; }
+  nav a:hover { border-color: var(--eu-accent); color: var(--eu-accent); }
+  nav a[aria-current] { border-color: var(--eu-accent); background: var(--eu-surface-2); color: var(--eu-accent); }
+  .next { margin: 40px 0 0; }
+  @media (max-width: 860px) {
+    .docs { grid-template-columns: minmax(0, 1fr); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a { border: 2px solid var(--eu-border); }
+  }
+</style>

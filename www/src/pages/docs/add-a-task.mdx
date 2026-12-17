@@ -1,0 +1,43 @@
+---
+layout: '@/layouts/Docs.astro'
+title: Add a task
+description: A task is a merged fix, the prompt you would have typed, and tests that decide.
+---
+
+Pick a fix or feature that was merged with tests. Then make `tasks/NAME/` with three things:
+
+- **`prompt.md`**: what you would really type. It has to describe everything the tests check.
+- **`task.json`**: the repo, the fix commit, and the commands for setup, type check and tests.
+- **`hidden/`**: extra tests, laid out like the source repo.
+
+Here is the shape of `task.json`:
+
+```json
+{
+  "repo": "~/code/my-project",
+  "fix": "ed62577",
+  "visibility": "public",
+  "setup": [["npm", "ci", "--ignore-scripts"]],
+  "typecheck": "node node_modules/typescript/bin/tsc -p ./",
+  "test": "node --test \"out/**/*.test.js\"",
+  "test_paths": ["src/**/*.test.ts", "test/**"]
+}
+```
+
+## Check it before you trust it
+
+```shell
+python3 evals.py prepare NAME
+python3 evals.py validate NAME
+```
+
+`validate` shows that the tests fail on the old code and pass with the real fix. That isn't enough: it can't show that a different, correct solution passes too.
+
+So try one model that isn't in the comparison before the real run. That's how three unfair tests here were found early.
+
+## Keep in mind
+
+- Don't give away the solution, the hidden tests or the pull request in the prompt.
+- Very small tasks don't separate models. In the pilot, every model passed all three.
+- Tasks from private repos belong in `tasks/private/`, which git ignores.
+- Don't edit `tasks/` while a bench is running. It reads them live.

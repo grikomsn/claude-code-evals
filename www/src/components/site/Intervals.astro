@@ -1,0 +1,68 @@
+---
+/**
+ * Pass-rate differences with their bootstrap intervals, on one shared axis. An interval that covers
+ * zero is drawn hollow across the "no difference" line, so it looks as undecided as it is.
+ */
+import { entryById } from '@/lib/data';
+import { points } from '@/lib/format';
+import type { Comparison } from '@/lib/types';
+interface Props { rows: Comparison[] }
+const rows = Astro.props.rows;
+
+const ends = rows.flatMap((r) => [r.low, r.high, 0]);
+const step = 0.1;
+const min = Math.min(-step, Math.floor(Math.min(...ends) / step - 1e-9) * step);
+const max = Math.max(step, Math.ceil(Math.max(...ends) / step + 1e-9) * step);
+const pos = (v: number) => ((v - min) / (max - min)) * 100;
+const ticks = Array.from({ length: Math.round((max - min) / step) + 1 }, (_, i) => min + i * step);
+---
+<div class="iv" style={`--zero:${pos(0)}%`}>
+  <div class="row axis" aria-hidden="true">
+    <span></span>
+    <div class="track">
+      {ticks.map((t) => <span class="tick" data-zero={Math.abs(t) < 1e-9 || undefined} style={`left:${pos(t)}%`}>{points(t)}</span>)}
+    </div>
+    <span></span>
+  </div>
+  <ul>
+    {rows.map((r) => (
+      <li class="row" data-separates={r.separates}>
+        <p class="pair"><strong>{entryById[r.a].label}</strong> <span>ahead of {entryById[r.b].label}</span></p>
+        <div class="track" aria-hidden="true">
+          <span class="bar" style={`left:${pos(r.low)}%;width:${pos(r.high) - pos(r.low)}%`}></span>
+          <span class="dot" style={`left:${pos(r.difference)}%`}></span>
+        </div>
+        <p class="read">
+          <span class="num">{points(r.difference)} points</span>
+          <span class="small">Somewhere from {points(r.low)} to {points(r.high)}. {r.separates ? 'More than chance.' : 'Could be chance.'}</span>
+        </p>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .iv { display: grid; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  p { margin: 0; }
+  .row { display: grid; grid-template-columns: 220px minmax(0, 1fr) 230px; gap: 0 28px; align-items: center; }
+  li.row { border-top: 1px solid var(--eu-border-soft); }
+  .pair { display: grid; padding-block: 16px; font: 500 17px/1.25 var(--eva-telop); color: var(--eu-muted); }
+  .pair strong { color: var(--title); font-size: 21px; }
+  .track { position: relative; align-self: stretch; min-height: 30px; }
+  li .track::before { content: ''; position: absolute; inset-block: 0; left: var(--zero); border-left: 2px dashed var(--eu-ink); }
+  .tick { position: absolute; bottom: 4px; transform: translateX(-50%); color: var(--eu-muted); font: 400 15px/1 var(--eva-mono); }
+  .tick[data-zero] { color: var(--title); }
+  .bar { position: absolute; top: 50%; height: 18px; transform: translateY(-50%); border: 2px solid var(--eu-accent); background: var(--eu-accent); }
+  .dot { position: absolute; top: 50%; width: 6px; height: 34px; transform: translate(-50%, -50%); background: var(--title); box-shadow: 0 0 0 2px var(--eu-bg); }
+  [data-separates='false'] .bar { border-color: var(--eu-muted); background: repeating-linear-gradient(135deg, rgba(181, 170, 161, 0.34) 0 3px, transparent 3px 9px); }
+  .read { display: grid; gap: 2px; padding-block: 14px; }
+  .read .num { color: var(--title); font-size: 19px; }
+  @media (max-width: 860px) {
+    .row { grid-template-columns: minmax(0, 1fr); }
+    li.row { padding-block: 16px; gap: 10px; }
+    .pair, .read { padding: 0; }
+    .track { margin-inline: 14px; }
+    li .track { min-height: 40px; }
+  }
+</style>

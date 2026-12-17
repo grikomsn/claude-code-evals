@@ -1,0 +1,21 @@
+{
+  "title": "Thinking split across many bubbles",
+  "repo": "grikomsn/inco-copilot-chat",
+  "fix": "1dc38f2",
+  "visibility": "public",
+  "setup": [
+    [
+      "npm",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ]
+  ],
+  "typecheck": "node node_modules/typescript/bin/tsc -p ./",
+  "test": "node --test \"out/**/*.test.js\"",
+  "test_paths": [
+    "src/**/*.test.ts",
+    "test/**"
+  ]
+}

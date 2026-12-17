@@ -1,0 +1,33 @@
+{
+  "title": "Pick the right gateway credentials",
+  "repo": "grikomsn/oc3",
+  "fix": "3b3e57b",
+  "visibility": "public",
+  "setup": [
+    [
+      "bun",
+      "install",
+      "--frozen-lockfile",
+      "--ignore-scripts"
+    ]
+  ],
+  "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+  "test": "bun test ./test/*.test.ts",
+  "test_paths": [
+    "test/**"
+  ],
+  "score_localhost": true,
+  "replace_in_tests": [
+    [
+      "test/*.test.ts",
+      "const HOME = \"/tmp/oc3-",
+      "const HOME = (process.env.TMPDIR ?? \"/tmp\") + \"/oc3-"
+    ],
+    [
+      "test/*.test.ts",
+      "const TMP = \"/tmp/oc3-",
+      "const TMP = (process.env.TMPDIR ?? \"/tmp\") + \"/oc3-"
+    ]
+  ],
+  "notes": "The field name and return shape are part of the request. One upstream fixture called a console model had source gateway; corrected."
+}

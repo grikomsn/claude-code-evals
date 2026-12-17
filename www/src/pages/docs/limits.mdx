@@ -1,0 +1,28 @@
+---
+layout: '@/layouts/Docs.astro'
+title: Known limits
+description: What these results can't tell you, and why a small difference shouldn't change your mind.
+---
+import { candidates, references, repeats, repos, tasks, unanimous } from '@/lib/data';
+import { list, plural } from '@/lib/format';
+import { href } from '@/lib/site';
+
+## It's one person's work
+
+There are {tasks.length} tasks from {repos.length} repos, all TypeScript and all mine. A model that does well here may not do well on your code. The method is meant to be copied with your own tasks.
+
+## The fixes are public
+
+A model may have seen them in training.
+
+## There are few runs
+
+Each candidate gets {plural(repeats(candidates[0].id), 'run')} per task, and {list(references.map((e) => e.label))} gets {repeats(references[0].id)}. Small differences mean nothing, so check <a href={href('/results/')}>the intervals</a> before the ranking.
+
+Every model solved {unanimous.length} of the {tasks.length} tasks in every run, so those tasks don't help tell them apart.
+
+## Tests can be unfair
+
+A test can reject a reasonable solution. Every failure was reviewed, and such a test is corrected for all models. Only failures were reviewed that way, so corrections can only raise scores. Corrections made after seeing results are noted in the task's `task.json`.
+
+The harness, prompts and hidden tests were written with Claude Code on Opus 5.5, which also reviewed the failures. Opus is the reference here, and its score may benefit from that.

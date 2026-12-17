@@ -1,0 +1,19 @@
+{
+  "title": "Count context size correctly",
+  "repo": "grikomsn/inco-copilot-chat",
+  "fix": "455db19",
+  "visibility": "public",
+  "setup": [["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"]],
+  "typecheck": "node node_modules/typescript/bin/tsc -p ./",
+  "test": "node --test \"out/**/*.test.js\"",
+  "test_paths": ["src/**/*.test.ts", "test/**"],
+  "omit_upstream_tests": ["src/provider/context-error.test.ts", "src/provider/token-count.test.ts"],
+  "omit_reason": "They import helper modules the fix invented. hidden/ checks the same behaviour through IncoProvider.",
+  "adapted_upstream_tests": "src/provider/messages.test.ts loses one assertion that calls messageToText directly. The change leaves that helper unused, so removing it is legitimate. Changed 2026-12-17 after the pilot: it had failed two GLM runs.",
+  "must_pass": [
+    "hidden: thinking text is counted, single or segmented",
+    "hidden: images count the same whatever their byte size, directly and inside tool results",
+    "hidden: text data parts inside tool results are counted by their text",
+    "hidden: context overflow errors explain how to recover and keep the original"
+  ]
+}

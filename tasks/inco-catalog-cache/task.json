@@ -1,0 +1,22 @@
+{
+  "title": "Cache the model catalogue and retry politely",
+  "repo": "grikomsn/pi-provider-inco",
+  "fix": "7c01c6b",
+  "visibility": "public",
+  "setup": [
+    [
+      "npm",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ]
+  ],
+  "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+  "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts",
+  "test_paths": [
+    "test/**"
+  ],
+  "score_localhost": true,
+  "notes": "Helpers checked through fetchCatalog and incoProvider."
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Parallel tool calls mixed up in the stream",
+  "repo": "grikomsn/opencode-copilot-chat",
+  "fix": "02c0b0e",
+  "visibility": "public",
+  "setup": [
+    [
+      "npm",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ]
+  ],
+  "typecheck": "node node_modules/typescript/bin/tsc -p ./",
+  "test": "node --test \"out/**/*.test.js\"",
+  "test_paths": [
+    "src/**/*.test.ts",
+    "test/**"
+  ],
+  "base": "00e6c7a^",
+  "fix_paths": [
+    "src/transport/sse.ts"
+  ],
+  "tests_from": "00e6c7a^",
+  "notes": "Base is the parent of 00e6c7a, reference is the parser from 02c0b0e. One Google test is dropped: the reference changes fallback ids, which is not asked for."
+}

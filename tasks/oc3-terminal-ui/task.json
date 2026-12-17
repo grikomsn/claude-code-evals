@@ -1,0 +1,33 @@
+{
+  "title": "Key editing and fuzzy search in a terminal UI",
+  "repo": "grikomsn/oc3",
+  "fix": "917e897",
+  "visibility": "public",
+  "setup": [
+    [
+      "bun",
+      "install",
+      "--frozen-lockfile",
+      "--ignore-scripts"
+    ]
+  ],
+  "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+  "test": "bun test ./test/*.test.ts",
+  "test_paths": [
+    "test/**"
+  ],
+  "score_localhost": true,
+  "replace_in_tests": [
+    [
+      "test/*.test.ts",
+      "const HOME = \"/tmp/oc3-",
+      "const HOME = (process.env.TMPDIR ?? \"/tmp\") + \"/oc3-"
+    ],
+    [
+      "test/*.test.ts",
+      "const TMP = \"/tmp/oc3-",
+      "const TMP = (process.env.TMPDIR ?? \"/tmp\") + \"/oc3-"
+    ]
+  ],
+  "notes": "Helper functions checked through filterModels, modelDescription and the rendered screen. Changed after the full bench: the scattered example no longer starts at a word, because \"a match at the start of a word\" can include letters that are scattered after that start."
+}

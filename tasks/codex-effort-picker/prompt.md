@@ -1,0 +1,3 @@
+In VS Code Insiders the reasoning effort control is gone for Codex models that support Fast and have a Context Window setting. Insiders only looks for a `reasoningEffort` property in the model's configuration schema, and for those models `buildModelConfigurationSchema` publishes a combined "Reasoning & Speed" property called `mode` instead.
+
+Always publish `reasoningEffort` the way other models do, and keep speed as its own `speedMode` property for every model that supports Fast. `mode` goes away in the schema, but people have combined values like `fast:high` saved, so those must keep working when a request is built.

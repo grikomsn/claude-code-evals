@@ -1,0 +1,13 @@
+{
+  "effort": "high",
+  "also_priced": [["inco", "deepseek-v4.1-flash:fast"], ["inco", "kimi-k3.1-pro:standard"], ["aiand", "zai-org/glm-5.3"], ["aiand", "moonshotai/kimi-k3.1-pro"], ["inco", "glm-5.3-flash:fast"]],
+  "entries": {
+    "deepseek-flash-aiand": { "label": "DeepSeek V4.1 Flash", "provider": "aiand", "model": "deepseek-ai/deepseek-v4.1-flash-1214" },
+    "deepseek-pro-aiand": { "label": "DeepSeek V4 Pro", "provider": "aiand", "model": "deepseek-ai/deepseek-v4-pro-0813" },
+    "glm-flash-aiand": { "label": "GLM-5.3-Flash", "provider": "aiand", "model": "zai-org/glm-5.3-flash" },
+    "opus": { "label": "Claude Opus 5.5", "provider": "claude", "model": "claude-opus-5-5", "repeats": 2 }
+  },
+  "calibration": {
+    "deepseek-flash-1017": { "provider": "aiand", "model": "deepseek-ai/deepseek-v4.1-flash-1017" }
+  }
+}
