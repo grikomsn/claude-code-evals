@@ -3,6 +3,7 @@ layout: '@/layouts/Docs.astro'
 title: Safety
 description: Models run without anyone watching, so they are confined first and the confinement is tested.
 ---
+import Callout from '@/components/site/Callout.astro';
 import { href } from '@/lib/site';
 
 ## What a run may not do
@@ -23,8 +24,11 @@ The probe only covers the paths it knows about, so add your own to `local.json`.
 
 ## Your keys and tokens
 
-- Keep the SessionStart hook in the provider settings file. Without it, a nested `claude` sends your claude.ai token to the provider.
-- Every exported source tree is checked for credentials before a model sees it.
+<Callout title="Keep the SessionStart hook" kanji="注意">
+  It belongs in the provider settings file. Without it, a nested `claude` sends your claude.ai token to the provider.
+</Callout>
+
+Every exported source tree is checked for credentials before a model sees it.
 
 ## What to publish
 

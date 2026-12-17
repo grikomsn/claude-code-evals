@@ -1,6 +1,9 @@
 ---
 import Base from '@/layouts/Base.astro';
 import Comparison from '@/components/site/Comparison.astro';
+import Callout from '@/components/site/Callout.astro';
+import Decision from '@/components/site/Decision.astro';
+import Steps from '@/components/site/Steps.astro';
 import Honeycomb from '@/components/site/Honeycomb.astro';
 import Intervals from '@/components/site/Intervals.astro';
 import { isFinal, references, repos, results, tasks, verdict } from '@/lib/data';
@@ -12,13 +15,12 @@ const tied = verdict.tied.length > 0;
 ---
 <Base description="Which model should run Claude Code? One person's merged fixes, replayed with only the model changed and scored by hidden tests.">
   <div class="wrap hero">
-    <div class="ask">
-      <h1 class="title">Which model should run Claude Code?</h1>
-      <p class="lede">
-        I replayed {tasks.length} fixes and features I had already merged through the real <code>claude</code> command,
-        changing only the model. Hidden tests decided pass or fail.
-      </p>
-    </div>
+    <h1 class="title">Which model should run Claude Code?</h1>
+    <p class="lede">
+      I replayed {tasks.length} fixes and features I had already merged through the real <code>claude</code> command,
+      changing only the model. Hidden tests decided pass or fail.
+    </p>
+    <Decision />
     <section class="answer" aria-labelledby="answer">
       <h2 class="label" id="answer">{isFinal ? 'The answer, for my work' : 'The answer so far, for my work'}</h2>
       <p class="pick">{verdict.pick.label}</p>
@@ -67,47 +69,38 @@ const tied = verdict.tied.length > 0;
   </section>
 
   <section class="section">
-    <div class="wrap two">
-      <div>
-        <h2 class="h2">How a run works</h2>
-        <ol class="steps">
-          <li><strong>Take a merged fix.</strong> The model gets the code from just before it, with no git history to copy from.</li>
-          <li><strong>Ask for it.</strong> Same prompt, effort, tools and time limit for every model, unattended and without network access.</li>
-          <li><strong>Score it.</strong> The type check and the deciding tests must pass, and nothing that works with the real fix may break.</li>
-          <li><strong>Compare.</strong> Pass rate first, then cost per solved task if the difference could be chance.</li>
-        </ol>
-        <p><a class="link" href={href('/docs/')}>Read the method</a></p>
-      </div>
-      <div>
-        <h2 class="h2">What this doesn’t tell you</h2>
-        <ul class="steps">
+    <div class="wrap">
+      <div class="section-head"><h2 class="h2">How a run works</h2></div>
+      <Steps />
+      <p><a class="link" href={href('/docs/')}>Read the method</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <Callout title="What this doesn’t tell you" kanji="注意">
+        <ul>
           <li>It isn’t a general benchmark. It’s {plural(tasks.length, 'task')}, all TypeScript, from {repos.length} of my own public repos.</li>
           <li>The fixes are public, so a model may have seen them in training.</li>
           <li>With this few runs per task, small differences mean nothing.</li>
         </ul>
         <p><a class="link" href={href('/docs/limits/')}>Known limits</a> · <a class="link" href={href('/docs/run/')}>Run it on your own repos</a></p>
-      </div>
+      </Callout>
     </div>
   </section>
 </Base>
 
 <style>
-  .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 56px; align-items: end; padding-block: clamp(36px, 6vw, 84px) clamp(40px, 6vw, 76px); overflow: hidden; }
-  .hero .title { font-size: clamp(56px, 9.4vw, 132px); line-height: 0.88; text-wrap: wrap; }
-  .ask { display: grid; gap: 28px; min-width: 0; }
+  .hero { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 28px 48px; align-items: start; padding-block: clamp(36px, 6vw, 72px) clamp(40px, 6vw, 76px); overflow: hidden; }
+  .hero .title { grid-column: 1 / -1; font-size: clamp(52px, 8.4vw, 118px); line-height: 0.88; }
+  .hero .lede { grid-column: 1 / -1; }
   .answer { display: grid; gap: 12px; padding: 22px 24px 24px; border: 3px solid var(--eu-accent); border-radius: 10px; outline: 1px solid var(--eu-accent); outline-offset: -9px; background: var(--eu-surface); }
   .answer p { margin: 0; }
   .answer .label { margin: 0; }
   .answer .pick { color: var(--eu-accent); font: 700 clamp(34px, 4.2vw, 54px)/0.98 var(--eva-telop); text-wrap: balance; }
-  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px !important; }
-  .two > div { display: grid; gap: 18px; align-content: start; }
-  .steps { display: grid; gap: 14px; margin: 0; padding-left: 1.3em; }
-  ol.steps { list-style: decimal; }
-  ul.steps { list-style: square; }
-  .steps li::marker { color: var(--eu-accent); font-weight: 700; }
-  .steps strong { color: var(--title); }
   p { margin: 0; }
   @media (max-width: 860px) {
-    .hero, .two { grid-template-columns: minmax(0, 1fr); }
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero .answer { order: -1; grid-row: 3; }
   }
 </style>

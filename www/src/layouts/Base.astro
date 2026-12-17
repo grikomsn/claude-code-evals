@@ -59,6 +59,10 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
       <main id="main" tabindex="-1"><slot /></main>
       <footer>
         <div class="wrap">
+          <div class="status">
+            <EvaStatusPlate tone={isFinal ? 'ok' : 'warn'} live={false} label={`Data ${results.status}`} />
+            <span>Exported {date(results.exported)}</span>
+          </div>
           <p>By {site.author}. MIT licensed. No trackers.</p>
           <p>
             <a class="link" href={href('/data/full.json')}>Download the data</a>
@@ -89,5 +93,7 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
   main:focus { outline: none; }
   footer { border-top: 2px solid var(--eu-accent); padding-block: 26px; color: var(--eu-muted); font-size: 15px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; }
-  footer p { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; }
+  footer p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 0; }
+  footer .status { display: flex; flex-wrap: wrap; align-items: center; flex-basis: 100%; gap: 8px 14px; padding-bottom: 6px; }
+  footer :global(.eu-sync-plate) { font-size: 15px; text-transform: uppercase; }
 </style>

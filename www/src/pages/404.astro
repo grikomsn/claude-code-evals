@@ -1,10 +1,12 @@
 ---
 import Base from '@/layouts/Base.astro';
 import PageHead from '@/components/site/PageHead.astro';
+import { EvaEmergencyHex } from '@/components/evangelion/emergency-hex';
 import { href } from '@/lib/site';
 ---
 <Base title="Page not found" description="There is no page at this address.">
-  <PageHead title="No page here" kanji="不明" row>
+  <PageHead title="No page here" kanji="不明" file="FILE:404" section="Not found">
     <p>The address may be old or mistyped. Try <a class="link" href={href('/results/')}>the results</a>, <a class="link" href={href('/tasks/')}>the tasks</a> or <a class="link" href={href('/docs/')}>the docs</a>.</p>
+    <EvaEmergencyHex word="NOT FOUND" tone="amber" size={180} decorative />
   </PageHead>
 </Base>

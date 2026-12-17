@@ -24,3 +24,17 @@ export function reasons({ named = false } = {}): string[] {
 /** Every candidate against the one with the highest pass rate. */
 export const againstBest = candidates.filter((e) => e.id !== verdict.best.id).map((e) => compare(verdict.best.id, e.id));
 
+
+export type Standing = 'pick' | 'undecided' | 'behind';
+
+/** Where a candidate stands under the rule. "undecided" means its pass rate can't be told apart from the best one. */
+export function standing(id: string): Standing {
+  if (id === verdict.pick.id) return 'pick';
+  return verdict.behind.some((e) => e.id === id) ? 'behind' : 'undecided';
+}
+
+export const STANDING_TEXT: Record<Standing, string> = {
+  pick: 'The pick',
+  undecided: 'Pass rate too close to call, lost on cost',
+  behind: 'Behind by more than chance',
+};

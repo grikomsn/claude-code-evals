@@ -1,0 +1,38 @@
+---
+/** The four stages of a run, each on an EVA-UI monolith card. */
+const steps = [
+  { word: 'Take', title: 'Take a merged fix', text: 'The model gets the code from just before it, with no git history to copy from.' },
+  { word: 'Ask', title: 'Ask for it', text: 'Same prompt, effort, tools and time limit for every model, unattended and without network access.' },
+  { word: 'Score', title: 'Score it', text: 'The type check and the deciding tests must pass, and nothing that works with the real fix may break.' },
+  { word: 'Compare', title: 'Compare', text: 'Pass rate first, then cost per solved task if the difference could be chance.' },
+];
+const no = (i: number) => String(i + 1).padStart(2, '0');
+---
+<ol class="steps">
+  {steps.map((s, i) => (
+    <li>
+      <div class="eu-monolith-card" aria-hidden="true">
+        <div class="eu-mono-top">STEP // {no(i)}</div>
+        <div class="eu-mono-num">{no(i)}</div>
+        <div class="eu-mono-label">{s.word}</div>
+      </div>
+      <h3 class="h3"><span class="sr-only">Step {i + 1}: </span>{s.title}</h3>
+      <p>{s.text}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; margin: 0; padding: 0; list-style: none; }
+  li { display: grid; gap: 10px; align-content: start; }
+  p { margin: 0; font-size: 16px; line-height: 1.5; }
+  .steps :global(.eu-monolith-card) { min-height: 190px; margin-bottom: 6px; }
+  .steps :global(.eu-mono-top) { color: #c9c6bf; font-size: 13px; }
+  .steps :global(.eu-mono-label) { text-transform: uppercase; }
+  @media (max-width: 860px) {
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps :global(.eu-monolith-card) { min-height: 150px; padding: 14px 10px; }
+    .steps :global(.eu-mono-num) { font-size: 64px; }
+    .steps :global(.eu-mono-label) { font-size: 15px; letter-spacing: 0.12em; }
+  }
+</style>

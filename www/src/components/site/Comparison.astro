@@ -1,72 +1,102 @@
 ---
-/** The main comparison: pass rate, cost per solved task and median time, with a bar for each. */
-import { entries, verdict } from '@/lib/data';
+/** The main comparison: pass rate, cost per solved task and median time, on EVA-UI's gauges. */
+import { EvaMeter } from '@/components/evangelion/meter';
+import { EvaCountdownDigits } from '@/components/evangelion/seven-seg';
+import { entries } from '@/lib/data';
 import { duration, percent, usd } from '@/lib/format';
+import { STANDING_TEXT, standing } from '@/lib/verdict';
 
 const maxCost = Math.max(...entries.map((e) => e.cost_per_solved_usd ?? 0));
 const maxTime = Math.max(...entries.map((e) => e.median_seconds));
-const standing = (id: string, reference: boolean) => {
-  if (reference) return 'Reference, not ranked';
-  if (id === verdict.pick.id) return 'The pick';
-  if (verdict.behind.some((e) => e.id === id)) return `Behind ${verdict.best.label} by more than chance`;
-  return id === verdict.best.id ? 'Highest pass rate, lead could be chance' : `Can’t be told apart from ${verdict.best.label} on pass rate`;
+const two = (n: number) => String(n).padStart(2, '0');
+/** The seven-segment display has one digit for minutes. */
+const clock = (seconds: number) => {
+  const centis = Math.round(seconds * 100);
+  return centis < 600_00 ? { mins: String(Math.floor(centis / 6000)), secs: two(Math.floor(centis / 100) % 60), centis: two(centis % 100) } : null;
 };
 ---
 <table>
   <caption class="sr-only">Pass rate, cost per solved task and median time for each model</caption>
   <thead>
-    <tr><th scope="col">Model</th><th scope="col">Pass rate</th><th scope="col">Cost per solved task<small>lower is better</small></th><th scope="col">Median time<small>lower is better</small></th></tr>
+    <tr>
+      <th scope="col">Model</th>
+      <th scope="col">Pass rate<small>one cell per run, red for failed</small></th>
+      <th scope="col">Cost per solved task<small>lower is better</small></th>
+      <th scope="col">Median time<small>minutes, seconds, hundredths</small></th>
+    </tr>
   </thead>
   <tbody>
-    {entries.map((e) => (
-      <tr data-pick={e.id === verdict.pick.id || undefined} data-reference={e.reference || undefined}>
-        <th scope="row"><span class="name">{e.label}</span><span class="standing">{standing(e.id, e.reference)}</span></th>
-        <td>
-          <span class="value">{percent(e.pass_rate)}</span>
-          <span class="bar" aria-hidden="true"><i style={`width:${e.pass_rate * 100}%`}></i></span>
-          <span class="sub">{e.solved} of {e.runs} runs</span>
-        </td>
-        <td>
-          {e.cost_per_solved_usd === null ? (
-            <span class="plan">Claude plan</span><span class="sub">no price per run</span>
-          ) : (
-            <span class="value">{usd(e.cost_per_solved_usd)}</span>
-            <span class="bar" aria-hidden="true"><i style={`width:${(e.cost_per_solved_usd / maxCost) * 100}%`}></i></span>
-          )}
-        </td>
-        <td>
-          <span class="value">{duration(e.median_seconds)}</span>
-          <span class="bar" aria-hidden="true"><i style={`width:${(e.median_seconds / maxTime) * 100}%`}></i></span>
-        </td>
-      </tr>
-    ))}
+    {entries.map((e) => {
+      const place = e.reference ? null : standing(e.id);
+      const t = clock(e.median_seconds);
+      return (
+        <tr data-pick={place === 'pick' || undefined} data-reference={e.reference || undefined}>
+          <th scope="row">
+            <span class="name">{e.label}</span>
+            <span class="eu-badge" data-variant={place === 'pick' ? 'mint' : place === 'behind' ? 'emergency' : place ? undefined : 'blue'}>
+              {place ? STANDING_TEXT[place] : 'Reference, not ranked'}
+            </span>
+          </th>
+          <td>
+            <span class="value">{percent(e.pass_rate)}</span>
+            <EvaMeter value={e.solved} max={e.runs} segments={e.runs} tone="mint" size="lg" aria-label={`${e.solved} of ${e.runs} runs solved`} />
+            <span class="sub">{e.solved} of {e.runs} runs</span>
+          </td>
+          <td>
+            {e.cost_per_solved_usd === null ? (
+              <span class="plan">Claude plan</span><span class="sub">no price per run</span>
+            ) : (
+              <span class="value">{usd(e.cost_per_solved_usd)}</span>
+              <EvaMeter value={e.cost_per_solved_usd} max={maxCost} tone="amber" ticks aria-label={`${usd(e.cost_per_solved_usd)} per solved task`} />
+            )}
+          </td>
+          <td>
+            {t ? (
+              <span class="clock" data-power={place === 'pick' ? 'external' : undefined}>
+                <EvaCountdownDigits {...t} className="eu-cd-svg" />
+              </span>
+              <span class="sr-only">{duration(e.median_seconds)}</span>
+            ) : (
+              <span class="value">{duration(e.median_seconds)}</span>
+            )}
+            <EvaMeter value={e.median_seconds} max={maxTime} tone="amber" ticks aria-label={`Median time ${duration(e.median_seconds)}`} />
+          </td>
+        </tr>
+      );
+    })}
   </tbody>
 </table>
 
 <style>
   table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  thead th { padding: 0 24px 12px 0; text-align: left; vertical-align: bottom; color: var(--eu-accent); font: 700 17px/1.15 var(--eva-telop); letter-spacing: 0.03em; }
+  thead th { padding: 0 28px 12px 0; text-align: left; vertical-align: bottom; color: var(--eu-accent); font: 700 17px/1.15 var(--eva-telop); letter-spacing: 0.03em; }
   thead small { display: block; margin-top: 4px; color: var(--eu-muted); font: 400 14px/1.2 var(--prose); letter-spacing: 0; }
-  thead th:first-child { width: 31%; }
-  tbody th, td { padding: 20px 24px 20px 0; border-top: 1px solid var(--eu-border-soft); text-align: left; vertical-align: top; }
+  thead th:first-child { width: 28%; }
+  tbody th, td { padding: 20px 28px 22px 0; border-top: 1px solid var(--eu-border-soft); text-align: left; vertical-align: top; }
   tbody tr[data-reference] > * { border-top: 2px solid var(--eu-border); }
   th:last-child, td:last-child { padding-right: 0; }
-  .name, .standing, .value, .sub, .plan { display: block; }
-  .name { color: var(--title); font: 700 26px/1.1 var(--eva-telop); }
-  .standing { margin-top: 6px; color: var(--eu-muted); font: 400 15px/1.35 var(--prose); }
-  [data-pick] .standing { color: var(--eu-accent); font-weight: 600; }
-  .value { color: var(--title); font: 400 clamp(34px, 5vw, 60px)/1 var(--eva-display); letter-spacing: 0.01em; white-space: nowrap; }
+  .name, .value, .sub, .plan { display: block; }
+  .name { margin-bottom: 10px; color: var(--title); font: 700 26px/1.1 var(--eva-telop); }
+  .value { margin-bottom: 10px; color: var(--title); font: 400 clamp(34px, 5vw, 60px)/1 var(--eva-display); letter-spacing: 0.01em; white-space: nowrap; }
   .plan { color: var(--title); font: 700 clamp(19px, 2.6vw, 28px)/1.1 var(--eva-telop); min-height: clamp(34px, 5vw, 60px); display: flex; align-items: center; }
-  .bar { display: block; height: 8px; margin-top: 8px; background: rgba(244, 232, 220, 0.12); }
-  .bar i { display: block; height: 100%; min-width: 2px; background: var(--eu-muted); }
-  [data-pick] .bar i { background: var(--eu-accent); }
   .sub { margin-top: 8px; color: var(--eu-muted); font-size: 15px; line-height: 1.3; }
+  /* Seven-segment digits take their colour from --cd-col: amber here, EVA-UI's "external power" yellow for the pick. */
+  .clock { display: block; width: min(100%, 196px); height: clamp(34px, 5vw, 60px); margin-bottom: 10px; --cd-col: var(--eu-accent); }
+  .clock[data-power] { --cd-col: #f8ee18; }
+  .clock :global(.eu-cd-svg) { display: block; width: auto; height: 100%; }
+  td :global(.eu-mtr-cells) { gap: 2px; }
+  /* An unlit cell of the pass-rate gauge is a failed run, so it takes the failure colour instead of near-black. */
+  td :global(.eu-mtr-cell:not([data-lit])) { background: var(--fail-ground); box-shadow: inset 0 0 0 1px var(--fail); }
   @media (max-width: 640px) {
     thead th, tbody th, td { padding-right: 10px; }
     thead th { font-size: 15px; }
+    thead small { font-size: 12.5px; }
     tbody th, td { padding-block: 16px; }
     .name { font-size: 19px; }
+    .sub { font-size: 13px; }
     .value { font-size: clamp(27px, 8.8vw, 44px); }
-    .standing, .sub { font-size: 13px; }
+    .clock { height: clamp(24px, 7.4vw, 40px); }
+    td :global(.eu-mtr-cells) { gap: 1px; }
+    tbody th :global(.eu-badge) { font-size: 12.5px; padding: 3px 5px; }
   }
 </style>

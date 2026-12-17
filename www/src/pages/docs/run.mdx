@@ -3,6 +3,7 @@ layout: '@/layouts/Docs.astro'
 title: Run it
 description: What you need, the commands in order, and how to connect a provider.
 ---
+import Callout from '@/components/site/Callout.astro';
 import RepoFile from '@/components/site/RepoFile.astro';
 import { href } from '@/lib/site';
 
@@ -22,7 +23,9 @@ Each provider needs two files:
 
 <RepoFile path="settings.example.json" /> shows a settings file for ai&.
 
-**Keep its SessionStart hook.** Without it, a nested `claude` sends your claude.ai token to the provider.
+<Callout title="Keep its SessionStart hook" kanji="注意">
+  Without it, a nested `claude` sends your claude.ai token to the provider.
+</Callout>
 
 The Opus entry uses your normal Claude login. The models to compare are in <RepoFile path="entries.json" />.
 

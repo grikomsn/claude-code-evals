@@ -1,21 +1,30 @@
 ---
-interface Props { title: string; kanji?: string; row?: boolean }
-const { title, kanji, row = false } = Astro.props;
+/** Page title with an EVA-UI episode card beside it: a file number, two kanji and the section name. */
+interface Props { title: string; kanji?: string; file?: string; section?: string }
+const { title, kanji, file, section } = Astro.props;
 ---
 <div class="wrap head">
   <div class="text">
     <h1 class="title">{title}</h1>
     <div class="body"><slot /></div>
   </div>
-  {kanji && <span class="kanji" data-row={row || undefined} lang="ja" aria-hidden="true">{[...kanji].map((c) => <span>{c}</span>)}</span>}
+  {kanji && (
+    <div class="eu-episode-card card" aria-hidden="true">
+      {file && <div class="eu-ep-kicker">{file}</div>}
+      <div class="eu-ep-jp" lang="ja">{[...kanji].map((c) => <span>{c}</span>)}</div>
+      {section && <div class="eu-ep-sub">{section}</div>}
+    </div>
+  )}
 </div>
 
 <style>
-  .head { display: flex; justify-content: space-between; gap: 32px; padding-block: clamp(32px, 5vw, 64px); overflow: hidden; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; padding-block: clamp(32px, 5vw, 64px); overflow: hidden; }
   .text { flex: 1; min-width: 0; display: grid; gap: 22px; align-content: start; }
   .body { display: grid; gap: 14px; max-width: 64ch; }
   .body :global(p) { margin: 0; text-wrap: pretty; }
-  .kanji { display: flex; flex-direction: column; font-size: clamp(64px, 10vw, 136px); line-height: 0.98; transform: scaleX(0.8); transform-origin: right top; }
-  .kanji[data-row] { flex-direction: row; }
-  @media (max-width: 640px) { .kanji { display: none; } }
+  .card { flex: none; width: 190px; min-height: 236px; }
+  .card :global(.eu-ep-kicker) { font-size: 19px; }
+  .card :global(.eu-ep-jp) { font-size: 76px; margin: 6px 0 12px; }
+  .card :global(.eu-ep-sub) { color: #f4f1ea; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; }
+  @media (max-width: 760px) { .card { display: none; } }
 </style>

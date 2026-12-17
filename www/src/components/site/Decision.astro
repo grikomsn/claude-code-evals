@@ -1,0 +1,49 @@
+---
+/**
+ * The rule's outcome as EVA-UI's three-chamber decision screen. Wide screens get the system map; narrow
+ * ones get the same three candidates as chamber cards, because the map's type would be too small there.
+ */
+import { EvaSystemMap } from '@/components/evangelion/system-map';
+import { candidates } from '@/lib/data';
+import { decisionMap } from '@/lib/decision';
+import { percent } from '@/lib/format';
+import { STANDING_TEXT, standing } from '@/lib/verdict';
+
+const VOTE = { pick: 'approved', undecided: 'deliberating', behind: 'rejected' } as const;
+const summary = `The three candidates plugged into Claude Code. ${candidates
+  .map((e) => `${e.label}: ${percent(e.pass_rate)}, ${STANDING_TEXT[standing(e.id)].toLowerCase()}`)
+  .join('. ')}.`;
+---
+<div class="decision">
+  <div class="map">
+    <EvaSystemMap client:media="(min-width: 861px)" {...decisionMap()} aria-label={summary} />
+    <p class="small hint">Select a slab to read its numbers.</p>
+  </div>
+  <ul class="eu-card-grid cards">
+    {candidates.map((e, i) => (
+      <li>
+        <article class="eu-chamber-card" data-vote={VOTE[standing(e.id)]}>
+          <div class="eu-chamber-code">CANDIDATE·{i + 1} · {e.solved}/{e.runs} RUNS</div>
+          <div class="eu-chamber-name">{e.label}</div>
+          <div class="eu-chamber-verdict">{percent(e.pass_rate)} · {STANDING_TEXT[standing(e.id)]}</div>
+        </article>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .decision { min-width: 0; }
+  .cards { display: none; margin: 0; padding: 0; list-style: none; }
+  .hint { margin: 8px 0 0; }
+  /* The map draws in a 720-unit box. These sizes are in those units. */
+  .map :global(.eu-sm-slab-label) { font-size: 40px; }
+  .map :global(.eu-sm-slab-value) { font-size: 14.5px; opacity: 1; }
+  .map :global(.eu-sm-file text) { font-size: 13px; }
+  .map :global(.eu-sm-file text[data-strong]) { font-size: 17px; }
+  .map :global(:is(.eu-sm-slab, .eu-sm-core):focus-visible :is(.eu-sm-slab-shape, .eu-sm-core-shape)) { stroke: var(--title); stroke-width: 5; }
+  @media (max-width: 860px) {
+    .map { display: none; }
+    .cards { display: grid; grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

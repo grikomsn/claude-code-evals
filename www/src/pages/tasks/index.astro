@@ -1,21 +1,28 @@
 ---
 import Base from '@/layouts/Base.astro';
 import PageHead from '@/components/site/PageHead.astro';
+import { TaskLevels } from '@/components/site/TaskLevels';
 import { entries, repos, runsOf, tasks } from '@/lib/data';
 import { plural } from '@/lib/format';
 import { href } from '@/lib/site';
 const solved = (id: string) => runsOf(id).filter((r) => r.pass).length;
+const no = (i: number) => String(i + 1).padStart(2, '0');
 ---
 <Base title="Tasks" description={`The ${tasks.length} merged fixes and features the models were asked to redo.`}>
-  <PageHead title="Tasks" kanji="課題" row>
+  <PageHead title="Tasks" kanji="課題" file="FILE:02" section="Tasks">
     <p>Each one is a fix or feature I had already merged, from {repos.length} public repos. Before any model ran, its tests had to fail on the old code and pass with the real fix.</p>
     <p class="small">Hardest first, counting the runs of all {entries.length} models.</p>
   </PageHead>
   <div class="wrap">
+    <div class="levels">
+      <TaskLevels label="Runs solved per task" tasks={tasks.map((t) => ({ title: t.title, solved: solved(t.id), runs: runsOf(t.id).length }))} />
+      <p class="small">One column per task, numbered as in the list below. One cell per run; a red outline is a run that failed.</p>
+    </div>
     <ol>
-      {tasks.map((t) => (
+      {tasks.map((t, i) => (
         <li>
           <a href={href(`/tasks/${t.id}/`)}>
+            <span class="no num" aria-hidden="true">{no(i)}</span>
             <span class="name">{t.title}</span>
             <span class="repo num">{t.repo}</span>
             <span class="score"><b>{solved(t.id)}</b> of {plural(runsOf(t.id).length, 'run')} solved</span>
@@ -27,14 +34,28 @@ const solved = (id: string) => runsOf(id).filter((r) => r.pass).length;
 </Base>
 
 <style>
+  .levels { display: grid; gap: 10px; margin-bottom: 36px; }
+  .levels p { margin: 0; }
+  .levels :global(.eu-life-head) { font-size: 17px; letter-spacing: 0.04em; }
+  .levels :global(.eu-life-seg) { height: 12px; }
+  /* EVA-UI leaves an unlit cell almost black. Here it is a failed run, so it gets the failure outline. */
+  .levels :global(.eu-life-seg[data-lit="false"]) { background: var(--fail-ground); box-shadow: inset 0 0 0 1px var(--fail); }
+  .levels :global(.eu-life-lbl) { color: var(--eu-ink); font: 400 15px/1 var(--eva-mono); }
   ol { margin: 0 0 clamp(40px, 6vw, 76px); padding: 0; list-style: none; border-top: 2px solid var(--eu-border); }
   li { border-bottom: 1px solid var(--eu-border-soft); }
-  a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) 170px; gap: 2px 24px; align-items: baseline; padding: 16px 12px; color: var(--eu-ink); text-decoration: none; }
+  a { display: grid; grid-template-columns: 34px minmax(0, 5fr) minmax(0, 4fr) 170px; gap: 2px 20px; align-items: baseline; padding: 16px 12px; color: var(--eu-ink); text-decoration: none; }
   a:hover { background: var(--eu-accent); color: #060405; }
   a:hover * { color: inherit; }
+  .no { color: var(--eu-accent); font-size: 17px; }
   .name { color: var(--title); font: 700 23px/1.2 var(--eva-telop); overflow-wrap: anywhere; }
   .repo { color: var(--eu-muted); font-size: 16px; overflow-wrap: anywhere; }
   .score { font-size: 16px; }
   .score b { color: var(--title); }
-  @media (max-width: 760px) { a { grid-template-columns: minmax(0, 1fr); padding-inline: 4px; } }
+  @media (max-width: 760px) {
+    a { grid-template-columns: 30px minmax(0, 1fr); padding-inline: 4px; }
+    .repo, .score { grid-column: 2; }
+    .levels :global(.eu-mtr-lb-plot), .levels :global(.eu-mtr-lb-labels) { gap: 4px; }
+    .levels :global(.eu-life-lbl) { font-size: 12px; letter-spacing: -0.08em; }
+    .levels :global(.eu-mtr-box.eu-life-box) { padding-inline: 8px; }
+  }
 </style>

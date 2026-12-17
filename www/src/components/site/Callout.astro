@@ -1,0 +1,29 @@
+---
+/** EVA-UI's alert as a static note in running text. It doesn't use role="alert", which would interrupt a screen reader on load. */
+interface Props { title: string; kanji?: string; variant?: 'warning' | 'nominal' | 'emergency' }
+const { title, kanji, variant = 'warning' } = Astro.props;
+---
+<aside class="eu-alert callout" data-variant={variant} aria-label={title}>
+  <div class={variant === 'emergency' ? 'eu-alert-hazard' : 'eu-alert-rail'} aria-hidden="true"></div>
+  <div class="eu-alert-body">
+    <div class="eu-alert-head">
+      {kanji && <span class="eu-alert-jp" lang="ja" aria-hidden="true">{kanji}</span>}
+      <span class="eu-alert-title">{title}</span>
+    </div>
+    <div class="text"><slot /></div>
+  </div>
+</aside>
+
+<style>
+  .callout { max-width: 68ch; }
+  .callout :global(.eu-alert-body) { padding: 14px 18px 16px; }
+  .callout :global(.eu-alert-head) { align-items: center; margin-bottom: 8px; }
+  .callout :global(.eu-alert-jp) { font-size: 22px; margin-right: -6px; }
+  .callout :global(.eu-alert-title) { font-size: 19px; line-height: 1.15; letter-spacing: 0.03em; }
+  .callout[data-variant='emergency'] { border-color: var(--fail); box-shadow: none; }
+  .callout[data-variant='emergency'] :global(:is(.eu-alert-jp, .eu-alert-title)) { color: var(--fail); }
+  .text { display: grid; gap: 10px; font-size: 16px; line-height: 1.5; }
+  .text :global(:is(p, ul)) { margin: 0; }
+  .text :global(ul) { display: grid; gap: 8px; padding-left: 1.2em; list-style: square; }
+  .text :global(li::marker) { color: var(--eu-accent); }
+</style>

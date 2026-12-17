@@ -15,6 +15,7 @@ const strips = entries.map((e) => {
   });
   return { e, rows, cells };
 });
+const no = (i: number) => String(i + 1).padStart(2, '0');
 const missing = strips.some((s) => s.cells.some((c) => c.mark === 'missing'));
 ---
 <figure class="comb">
@@ -29,16 +30,19 @@ const missing = strips.some((s) => s.cells.some((c) => c.mark === 'missing'));
       </svg>
     </div>
   ))}
-  <div class="strip names">
+  <div class="strip nums" aria-hidden="true">
     <div></div>
-    <ul style={`--n:${tasks.length}`}>
-      {tasks.map((t, i) => <li style={`--i:${i}`}><a href={href(`/tasks/${t.id}/`)}>{t.title}</a></li>)}
-    </ul>
+    <ol style={`--n:${tasks.length}`}>
+      {tasks.map((_, i) => <li style={`--i:${i}`}>{no(i)}</li>)}
+    </ol>
   </div>
   <figcaption>
     <HexKey missing={missing} />
-    <p class="small">One hexagon is one run and each column is a task, hardest on the left.</p>
+    <p class="small">One hexagon is one run and each numbered column is a task, hardest on the left.</p>
   </figcaption>
+  <ol class="tasks">
+    {tasks.map((t, i) => <li><span class="num" aria-hidden="true">{no(i)}</span><a class="link" href={href(`/tasks/${t.id}/`)}>{t.title}</a></li>)}
+  </ol>
 </figure>
 
 <style>
@@ -48,15 +52,18 @@ const missing = strips.some((s) => s.cells.some((c) => c.mark === 'missing'));
   .strip[data-reference] { padding-top: 18px; border-top: 1px solid var(--eu-border-soft); }
   .who { display: grid; gap: 2px; }
   .name { color: var(--title); font: 700 23px/1.1 var(--eva-telop); }
-  .names ul { position: relative; height: 158px; margin: 0; padding: 0; list-style: none; }
-  .names li { position: absolute; top: 0; left: calc((var(--i) + 0.5) / (var(--n) + 0.5) * 100%); transform: rotate(52deg); transform-origin: left top; }
-  .names a { display: block; padding: 3px 4px; color: var(--eu-muted); font: 500 15px/1.1 var(--eva-telop); letter-spacing: 0.02em; white-space: nowrap; }
-  .names a:hover { color: var(--title); text-decoration: underline; }
+  /* A column zigzags half a hexagon to the right on odd rows, so its number sits between the two. */
+  .nums ol { position: relative; height: 18px; margin: -8px 0 0; padding: 0; list-style: none; }
+  .nums li { position: absolute; top: 0; left: calc((var(--i) + 0.75) / (var(--n) + 0.5) * 100%); transform: translateX(-50%); color: var(--eu-accent); font: 400 15px/1 var(--eva-mono); }
   figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; }
   figcaption p { margin: 0; }
+  .tasks { columns: 3 280px; column-gap: 32px; margin: 6px 0 0; padding: 16px 0 0; border-top: 1px solid var(--eu-border-soft); list-style: none; font-size: 16px; line-height: 1.35; }
+  .tasks li { display: flex; gap: 10px; padding-block: 5px; break-inside: avoid; }
+  .tasks .num { flex: none; color: var(--eu-accent); }
   @media (max-width: 860px) {
     .strip { grid-template-columns: minmax(0, 1fr); }
     .who { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
-    .names { display: none; }
+    .nums > div { display: none; }
+    .nums li { font-size: 12px; letter-spacing: -0.04em; }
   }
 </style>

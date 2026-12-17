@@ -42,7 +42,23 @@ SITE_URL=https://grikomsn.github.io BASE_PATH=/claude-code-evals bun run check
 | `src/components/evangelion/` | EVA-UI source from its registry, unchanged except `fonts.ts` |
 | `src/styles/global.css` | colour tokens and type |
 
-Add more EVA-UI pieces with `bunx shadcn add @eva/NAME`, and don't let it overwrite `fonts.ts`. `EvaShell` is rendered on the server around every page in `src/layouts/Base.astro`. Its CSS reaches React islands but its React context doesn't, so an island that calls `useEvaTheme()` needs its own provider if the theme ever changes from `original`.
+## EVA-UI pieces in use
+
+| Piece | Where | What it shows |
+|---|---|---|
+| System map | landing page (`Decision.astro`) | the candidates round `claude -p`, with the rule's verdict on each |
+| Chamber cards | landing page on phones, task pages | the same verdicts; on a task page, whether all, some or no runs passed |
+| Meter, seven-segment digits | landing page (`Comparison.astro`) | pass rate with one cell per run, cost, median time |
+| Level bars | tasks page | runs solved per task |
+| Tabs, table, stat tiles | results page | the numbers by model and the totals |
+| Episode card, monolith cards | page heads, "How a run works" | section titles and step numbers |
+| Alert | docs, landing page | warnings and limits (`Callout.astro`) |
+| Segmented control, badges, buttons | runs list, links | filters and states |
+| Status plate, emergency hex | footer and banner, 404 page | data status |
+
+The verdict on each candidate comes from `src/lib/verdict.ts`: approved for the pick, pending when its pass rate can't be told apart from the best one, rejected when it is behind by more than chance. The system map only hydrates on screens wider than 860px.
+
+Add more EVA-UI pieces with `bunx shadcn add @eva/NAME`, and answer no when it asks to overwrite `fonts.ts`. `EvaShell` is rendered on the server around every page in `src/layouts/Base.astro`. Its CSS reaches React islands but its React context doesn't, so an island that calls `useEvaTheme()` needs its own provider if the theme ever changes from `original`.
 
 Fonts are self-hosted. New kanji may need another slice in `src/styles/mincho.css`.
 
