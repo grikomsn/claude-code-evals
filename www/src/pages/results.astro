@@ -7,10 +7,12 @@ import ModelTabs from '@/components/site/ModelTabs';
 import RunsExplorer from '@/components/site/RunsExplorer';
 import TaskGrid from '@/components/site/TaskGrid.astro';
 import { EvaStatTile } from '@/components/evangelion/sync/stat-tile';
-import { candidates, compare, entries, repos, results, tasks, unanimous } from '@/lib/data';
+import { candidates, compare, entries, references, repos, results, tasks, unanimous } from '@/lib/data';
 import { duration, integer, list, percent, usd } from '@/lib/format';
 import { allRows } from '@/lib/rows';
 import { allPassed, pilot, pilotEntries, pilotTasks } from '@/lib/pilot';
+import { resultsAlt } from '@/lib/og/alt';
+import { dataset } from '@/lib/schema';
 import { href } from '@/lib/site';
 import { reasons } from '@/lib/verdict';
 
@@ -63,8 +65,12 @@ const tiles = [
   { label: 'Models', value: String(entries.length), caption: `${candidates.length} candidates, ${entries.length - candidates.length} reference` },
   { label: 'Claude Code', value: list(results.claude_code_versions), caption: `effort ${results.effort}` },
 ];
+const score = (e: (typeof entries)[number]) => `${e.label} ${e.solved}/${e.runs}`;
+const description =
+  `Runs solved: ${list(candidates.map(score))}; ${list(references.map(score))} as reference. ` +
+  'With intervals, cost per solved task, time and every failed test.';
 ---
-<Base title="Results" description={`${results.runs.length} runs of ${tasks.length} tasks: pass rates, intervals, cost, time and every failed test.`}>
+<Base title={`Results: ${entries.length} models, ${results.runs.length} runs of ${tasks.length} tasks`} description={description} cardAlt={resultsAlt()} jsonLd={[dataset()]}>
   <PageHead title="Results" kanji="結果" file="FILE:01" section="Results">
     {reasons().map((r) => <p>{r}</p>)}
   </PageHead>

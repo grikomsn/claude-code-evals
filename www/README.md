@@ -20,8 +20,19 @@ Everything comes from `../data/full.json`, read at build time in `src/lib/data.t
 ## Settings
 
 - `src/lib/site.ts`: site name and the public address of the repo.
-- `SITE_URL` (env): the public origin, for canonical links.
+- `SITE_URL` (env): the public origin. Without it the build leaves out everything that needs a full address: canonical links, share cards, structured data and the sitemap.
 - `BASE_PATH` (env): the subfolder the host serves the site from.
+
+## Sharing and search
+
+`src/layouts/Base.astro` writes the head of every page: title, description, canonical link, Open Graph and X card tags. A page passes its own `title` and `description`. A docs page also has a `metaTitle` in its frontmatter, which is its title with enough context to stand alone in a search result.
+
+- **Share cards:** every page has a 1200×630 PNG under `/og/`, drawn at build time by [Takumi](https://takumi.kane.tw) from the JSX in `src/lib/og/cards.tsx`, with the site's own fonts and colours. `src/pages/og/[...card].png.ts` lists them. The home page's card is also the default. The text that describes each card to people who can't see it is in `src/lib/og/alt.ts`.
+- **Sitemap:** `@astrojs/sitemap` writes `sitemap-index.xml`. The 404 page is left out and marked `noindex`.
+- **`robots.txt`:** allows everything and names the sitemap. Crawlers only read this file at the root of a host, so on GitHub Pages under `/claude-code-evals/` they never see it. Submit the sitemap to the search engine yourself, or use a custom domain.
+- **Structured data:** `src/lib/schema.ts` describes the site on the home page, the two data files as a dataset on the results page, and the way down to each task and docs page.
+
+`bun run check` also checks that every canonical link, share card and sitemap entry points at a file of the build, when `SITE_URL` is set.
 
 ## Deploy
 
@@ -39,6 +50,7 @@ SITE_URL=https://grikomsn.github.io BASE_PATH=/claude-code-evals bun run check
 |---|---|
 | `src/pages/` | pages; the docs are MDX in `src/pages/docs/` |
 | `src/components/site/` | this site's own components |
+| `src/lib/og/`, `src/pages/og/` | share cards |
 | `src/components/evangelion/` | EVA-UI source from its registry, unchanged except `fonts.ts` |
 | `src/styles/global.css` | colour tokens and type |
 

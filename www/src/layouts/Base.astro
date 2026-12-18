@@ -4,18 +4,37 @@ import { EvaShell } from '@/components/evangelion/shell';
 import { EvaStatusPlate } from '@/components/evangelion/sync/status-plate';
 import { date } from '@/lib/format';
 import { isFinal, results } from '@/lib/data';
-import { href, site } from '@/lib/site';
+import { homeAlt } from '@/lib/og/alt';
+import { CARD_SIZE, absolute, cardPath, href, site } from '@/lib/site';
 
-interface Props { title?: string; description: string }
-const { title, description } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : site.name;
+interface Props {
+  /** For the tab, search results and link previews. The tab adds the site's name. */
+  title: string;
+  description: string;
+  /** What the page's share card shows, in words. */
+  cardAlt?: string;
+  type?: 'website' | 'article';
+  /** Keeps the page out of search engines. It gets no address of its own and the default share card. */
+  noindex?: boolean;
+  /** schema.org data. Entries that are null are left out. */
+  jsonLd?: (object | null)[];
+}
+const { title, description, cardAlt, type = 'website', noindex = false, jsonLd = [] } = Astro.props;
+const fullTitle = `${title} · ${site.name}`;
 const nav = [
   { path: '/results/', label: 'Results' },
   { path: '/tasks/', label: 'Tasks' },
   { path: '/docs/', label: 'Docs' },
 ];
 const here = Astro.url.pathname.replace(/\/?$/, '/');
-const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+// Addresses in the head must be complete ones, so they are left out when SITE_URL isn't set.
+const path = here.slice(import.meta.env.BASE_URL.replace(/\/$/, '').length);
+const isHome = path === '/';
+const canonical = noindex ? null : absolute(path);
+const card = absolute(cardPath(noindex ? '/' : path));
+const alt = noindex || isHome ? homeAlt() : (cardAlt ?? `${title}. ${description}`);
+// "<" is escaped so that nothing in the data can end the script element.
+const schemas = jsonLd.filter((s) => s !== null).map((s) => JSON.stringify(s).replaceAll('<', '\\u003c'));
 ---
 <!doctype html>
 <html lang="en">
@@ -24,11 +43,32 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta property="og:title" content={fullTitle} />
+    <meta name="author" content={site.author} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {card && (
+      <meta property="og:image" content={card} />
+      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:width" content={String(CARD_SIZE.width)} />
+      <meta property="og:image:height" content={String(CARD_SIZE.height)} />
+      <meta property="og:image:alt" content={alt} />
+    )}
+    <meta name="twitter:card" content={card ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {card && (
+      <meta name="twitter:image" content={card} />
+      <meta name="twitter:image:alt" content={alt} />
+    )}
     <meta name="theme-color" content="#060405" />
     <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
-    {canonical && <link rel="canonical" href={canonical} />}
+    {Astro.site && <link rel="sitemap" href={href('/sitemap-index.xml')} />}
+    {schemas.map((s) => <script type="application/ld+json" is:inline set:html={s} />)}
   </head>
   <body>
     {/* One server-rendered shell for the whole page gives every island its tokens through CSS. React

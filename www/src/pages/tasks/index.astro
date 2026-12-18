@@ -4,11 +4,16 @@ import PageHead from '@/components/site/PageHead.astro';
 import { TaskLevels } from '@/components/site/TaskLevels';
 import { entries, repos, runsOf, tasks } from '@/lib/data';
 import { plural } from '@/lib/format';
+import { tasksAlt } from '@/lib/og/alt';
 import { href } from '@/lib/site';
 const solved = (id: string) => runsOf(id).filter((r) => r.pass).length;
 const no = (i: number) => String(i + 1).padStart(2, '0');
 ---
-<Base title="Tasks" description={`The ${tasks.length} merged fixes and features the models were asked to redo.`}>
+<Base
+  title={`Tasks: ${tasks.length} merged fixes, hardest first`}
+  description={`The ${tasks.length} merged fixes and features the models were asked to redo, from ${repos.length} of my public repos, and how many runs solved each.`}
+  cardAlt={tasksAlt()}
+>
   <PageHead title="Tasks" kanji="課題" file="FILE:02" section="Tasks">
     <p>Each one is a fix or feature I had already merged, from {repos.length} public repos. Before any model ran, its tests had to fail on the old code and pass with the real fix.</p>
     <p class="small">Hardest first, counting the runs of all {entries.length} models.</p>

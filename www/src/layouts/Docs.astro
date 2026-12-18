@@ -1,14 +1,17 @@
 ---
 import Base from './Base.astro';
 import PageHead from '@/components/site/PageHead.astro';
+import { breadcrumbs } from '@/lib/schema';
 import { docs, href } from '@/lib/site';
-interface Props { frontmatter: { title: string; description: string } }
+/** `title` heads the page. `metaTitle` says the same with enough context to stand alone in a search result or a shared link. */
+interface Props { frontmatter: { title: string; metaTitle: string; description: string } }
 const { frontmatter } = Astro.props;
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 const i = docs.findIndex((d) => href(d.path) === here);
 const next = docs[i + 1];
+const trail = [{ name: 'Docs', path: '/docs/' }, ...(i > 0 ? [{ name: frontmatter.title, path: docs[i].path }] : [])];
 ---
-<Base title={frontmatter.title} description={frontmatter.description}>
+<Base title={frontmatter.metaTitle} description={frontmatter.description} cardAlt={`${frontmatter.title}. ${frontmatter.description}`} type="article" jsonLd={[breadcrumbs(trail)]}>
   <PageHead title={frontmatter.title} kanji="手引" file={`FILE:03-${i + 1}`} section="Docs"><p>{frontmatter.description}</p></PageHead>
   <div class="wrap docs">
     <nav aria-label="Docs">

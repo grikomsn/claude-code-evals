@@ -8,14 +8,19 @@ import Honeycomb from '@/components/site/Honeycomb.astro';
 import Intervals from '@/components/site/Intervals.astro';
 import { isFinal, references, repos, results, tasks, verdict } from '@/lib/data';
 import { list, plural } from '@/lib/format';
-import { href } from '@/lib/site';
+import { website } from '@/lib/schema';
+import { href, site } from '@/lib/site';
 import { againstBest, reasons } from '@/lib/verdict';
 
 const tied = verdict.tied.length > 0;
+const { pick } = verdict;
+const description =
+  `I replayed ${plural(tasks.length, 'fix', 'fixes')} I had already merged through Claude Code, changing only the model. Hidden tests decided. ` +
+  `${isFinal ? 'The pick' : 'The pick so far'} for my work: ${pick.label}, ${pick.solved} of ${pick.runs} runs solved.`;
 ---
-<Base description="Which model should run Claude Code? One person's merged fixes, replayed with only the model changed and scored by hidden tests.">
+<Base title={site.question} description={description} jsonLd={[website(description)]}>
   <div class="wrap hero">
-    <h1 class="title">Which model should run Claude Code?</h1>
+    <h1 class="title">{site.question}</h1>
     <p class="lede">
       I replayed {tasks.length} fixes and features I had already merged through the real <code>claude</code> command,
       changing only the model. Hidden tests decided pass or fail.

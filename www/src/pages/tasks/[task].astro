@@ -5,7 +5,9 @@ import PageHead from '@/components/site/PageHead.astro';
 import { RunList } from '@/components/site/RunList';
 import { entries, runsOf, tasks, type TaskRow } from '@/lib/data';
 import { plural } from '@/lib/format';
+import { taskAlt } from '@/lib/og/alt';
 import { toRow } from '@/lib/rows';
+import { breadcrumbs } from '@/lib/schema';
 import { href } from '@/lib/site';
 
 export function getStaticPaths() {
@@ -15,6 +17,10 @@ interface Props { task: TaskRow; no: number; before?: TaskRow; after?: TaskRow }
 const { task, no, before, after } = Astro.props;
 const rows = entries.flatMap((e) => runsOf(task.id, e.id)).map(toRow);
 const failed = rows.filter((r) => !r.pass).length;
+const description =
+  `${failed ? `${rows.length - failed} of ${plural(rows.length, 'run')}` : `All ${plural(rows.length, 'run')}`} solved this task, a change merged in ${task.repo}. ` +
+  'The prompt each model got, its result and the tests that failed.';
+const trail = [{ name: 'Tasks', path: '/tasks/' }, { name: task.title, path: `/tasks/${task.id}/` }];
 /** EVA-UI's chamber card has three fills: all runs passed, none did, or some did. */
 const chambers = entries.map((e) => {
   const runs = runsOf(task.id, e.id);
@@ -23,7 +29,7 @@ const chambers = entries.map((e) => {
   return { e, vote, text: runs.length ? `${passed} of ${plural(runs.length, 'run')} passed` : 'No runs' };
 });
 ---
-<Base title={task.title} description={`What the models were asked to do in ${task.repo}, and how each run went.`}>
+<Base title={task.title} description={description} cardAlt={taskAlt(task)} type="article" jsonLd={[breadcrumbs(trail)]}>
   <PageHead title={task.title} kanji="課題" file={`TASK:${String(no).padStart(2, '0')}`} section={`${no} of ${tasks.length}, hardest first`}>
     <p>
       From <a class="link" href={`https://github.com/${task.repo}`}>{task.repo}</a>.{" "}
