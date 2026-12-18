@@ -220,8 +220,9 @@ def cmd_run(args):
 
 
 def cmd_rescore(args):
-    tasks = evals.task_dirs()
-    for path in sorted((RESULTS / args.name).glob("*/*/result.json")):
+    paths = sorted((RESULTS / args.name).glob("*/*/result.json"))
+    tasks = evals.task_dirs(sorted({p.parent.parent.name for p in paths}))  # retired tasks too, for old results
+    for path in paths:
         rec = load_json(path)
         work = ROOT / "work" / "rescore" / uuid.uuid4().hex[:8]
         work.mkdir(parents=True)
@@ -259,9 +260,15 @@ def cmd_billing(args):
         print(f"{r['task']:24} {r['entry']:22} requests {len(mine):3}  billed ${billed:.5f}  computed ${r['cost_usd']:.5f}  errors {errors or 'none'}")
 
 
+def known_entries():
+    """The line-up plus the entries that ran only in the pilot, so old results keep their labels."""
+    cfg = load_json(ROOT / "entries.json")
+    return {**cfg["entries"], **cfg.get("pilot", {})}
+
+
 def summarise(rows):
     """Pass rates, cost and time per entry, and paired bootstraps over tasks between the candidates."""
-    lineup = load_json(ROOT / "entries.json")["entries"]
+    lineup = known_entries()
     entries = [e for e in lineup if any(r["entry"] == e for r in rows)]
     tasks = sorted({r["task"] for r in rows})
     rate = {(e, t): [r["pass"] for r in rows if r["entry"] == e and r["task"] == t] for e in entries for t in tasks}
@@ -309,7 +316,7 @@ def cmd_stats(args):
 
 def cmd_export(args):
     """data/NAME.json: results without transcripts, model messages, local paths or anything from this machine."""
-    rows, cfg = load_all(args.name), load_json(ROOT / "entries.json")
+    rows, cfg, lineup = load_all(args.name), load_json(ROOT / "entries.json"), known_entries()
     s = summarise(rows)
     tasks = {}
     for name, tdir in evals.task_dirs(list(s["solved"])).items():
@@ -333,8 +340,8 @@ def cmd_export(args):
     out = {
         "name": args.name, "status": "final" if args.final else "preliminary",
         "exported": dt.date.today().isoformat(), "claude_code_versions": sorted({r["claude_code_version"] for r in rows}), "effort": cfg["effort"],
-        "entries": {e: {"label": cfg["entries"][e].get("label", e), "provider": cfg["entries"][e]["provider"], "model": cfg["entries"][e]["model"],
-                        "reference": cfg["entries"][e]["provider"] == "claude", **x} for e, x in s["entries"].items()},
+        "entries": {e: {"label": lineup[e].get("label", e), "provider": lineup[e]["provider"], "model": lineup[e]["model"],
+                        "reference": lineup[e]["provider"] == "claude", **x} for e, x in s["entries"].items()},
         "comparisons": s["comparisons"], "tasks": tasks, "runs": runs,
     }
     text = json.dumps(out, ensure_ascii=False)

@@ -24,7 +24,7 @@ Rule, fixed before the full run so results cannot shape it:
 | Opus 5.5 | plain `claude` on the claude.ai login | 2 |
 | DeepSeek V4.1 Flash 1017 | `deepseek-ai/deepseek-v4.1-flash-1017` | 1, only to find unfair tasks |
 
-Pilot only: GLM-5.3 and Kimi K3.1 Pro on ai&, GLM-5.3-Flash on Inco.
+Pilot only (under `pilot` in `entries.json`, results in `data/pilot.json`): GLM-5.3 and Kimi K3.1 Pro on ai&, GLM-5.3-Flash on Inco. All passed the three pilot tasks; per solved task Kimi cost 15 times and GLM-5.3 19 times what DeepSeek V4.1 Flash cost.
 
 Model ids take the `[1m]` suffix in Claude Code. Catalogues with prices: `GET /v1/models` on each provider. `python3 evals.py prices` copies both into `prices.json`.
 

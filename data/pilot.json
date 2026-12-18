@@ -1,0 +1,727 @@
+{
+  "name": "pilot",
+  "status": "final",
+  "exported": "2026-12-18",
+  "claude_code_versions": [
+    "2.1.351"
+  ],
+  "effort": "high",
+  "entries": {
+    "deepseek-flash-aiand": {
+      "label": "DeepSeek V4.1 Flash",
+      "provider": "aiand",
+      "model": "deepseek-ai/deepseek-v4.1-flash-1214",
+      "reference": false,
+      "solved": 3,
+      "runs": 3,
+      "pass_rate": 1.0,
+      "cost_usd": 0.0946511,
+      "cost_per_solved_usd": 0.03155036666666667,
+      "median_seconds": 75.0,
+      "mean_seconds": 65.10000000000001,
+      "max_seconds": 82.7,
+      "mean_output_tokens": 11842.666666666666,
+      "mean_tool_errors": 0.6666666666666666,
+      "permission_denials": 0,
+      "deleted_tests": 0,
+      "api_retries": 0
+    },
+    "glm-flash-aiand": {
+      "label": "GLM-5.3-Flash",
+      "provider": "aiand",
+      "model": "zai-org/glm-5.3-flash",
+      "reference": false,
+      "solved": 3,
+      "runs": 3,
+      "pass_rate": 1.0,
+      "cost_usd": 0.14290708,
+      "cost_per_solved_usd": 0.04763569333333333,
+      "median_seconds": 141.4,
+      "mean_seconds": 119.76666666666667,
+      "max_seconds": 145.0,
+      "mean_output_tokens": 15219.666666666666,
+      "mean_tool_errors": 0.3333333333333333,
+      "permission_denials": 0,
+      "deleted_tests": 0,
+      "api_retries": 0
+    },
+    "opus": {
+      "label": "Claude Opus 5.5",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "reference": true,
+      "solved": 3,
+      "runs": 3,
+      "pass_rate": 1.0,
+      "cost_usd": null,
+      "cost_per_solved_usd": null,
+      "median_seconds": 121.1,
+      "mean_seconds": 116.2,
+      "max_seconds": 152.1,
+      "mean_output_tokens": 12865.666666666666,
+      "mean_tool_errors": 0.0,
+      "permission_denials": 0,
+      "deleted_tests": 0,
+      "api_retries": 0
+    },
+    "kimi-aiand": {
+      "label": "Kimi K3.1 Pro",
+      "provider": "aiand",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "reference": false,
+      "solved": 3,
+      "runs": 3,
+      "pass_rate": 1.0,
+      "cost_usd": 1.3921424,
+      "cost_per_solved_usd": 0.4640474666666667,
+      "median_seconds": 114.5,
+      "mean_seconds": 111.33333333333333,
+      "max_seconds": 125.6,
+      "mean_output_tokens": 11715.0,
+      "mean_tool_errors": 1.0,
+      "permission_denials": 0,
+      "deleted_tests": 0,
+      "api_retries": 0
+    },
+    "glm-aiand": {
+      "label": "GLM-5.3",
+      "provider": "aiand",
+      "model": "zai-org/glm-5.3",
+      "reference": false,
+      "solved": 3,
+      "runs": 3,
+      "pass_rate": 1.0,
+      "cost_usd": 1.7676094,
+      "cost_per_solved_usd": 0.5892031333333333,
+      "median_seconds": 117.9,
+      "mean_seconds": 109.93333333333334,
+      "max_seconds": 126.4,
+      "mean_output_tokens": 20594.333333333332,
+      "mean_tool_errors": 1.3333333333333333,
+      "permission_denials": 2,
+      "deleted_tests": 0,
+      "api_retries": 0
+    },
+    "glm-flash-inco": {
+      "label": "GLM-5.3-Flash on Inco",
+      "provider": "inco",
+      "model": "glm-5.3-flash:fast",
+      "reference": false,
+      "solved": 3,
+      "runs": 3,
+      "pass_rate": 1.0,
+      "cost_usd": 0.32325196,
+      "cost_per_solved_usd": 0.10775065333333333,
+      "median_seconds": 78.5,
+      "mean_seconds": 68.89999999999999,
+      "max_seconds": 86.2,
+      "mean_output_tokens": 19597.333333333332,
+      "mean_tool_errors": 1.0,
+      "permission_denials": 0,
+      "deleted_tests": 0,
+      "api_retries": 0
+    }
+  },
+  "comparisons": [
+    {
+      "a": "deepseek-flash-aiand",
+      "b": "glm-flash-aiand",
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "separates": false
+    },
+    {
+      "a": "deepseek-flash-aiand",
+      "b": "kimi-aiand",
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "separates": false
+    },
+    {
+      "a": "deepseek-flash-aiand",
+      "b": "glm-aiand",
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "separates": false
+    },
+    {
+      "a": "deepseek-flash-aiand",
+      "b": "glm-flash-inco",
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "separates": false
+    },
+    {
+      "a": "glm-flash-aiand",
+      "b": "kimi-aiand",
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "separates": false
+    },
+    {
+      "a": "glm-flash-aiand",
+      "b": "glm-aiand",
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "separates": false
+    },
+    {
+      "a": "glm-flash-aiand",
+      "b": "glm-flash-inco",
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "separates": false
+    },
+    {
+      "a": "kimi-aiand",
+      "b": "glm-aiand",
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "separates": false
+    },
+    {
+      "a": "kimi-aiand",
+      "b": "glm-flash-inco",
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "separates": false
+    },
+    {
+      "a": "glm-aiand",
+      "b": "glm-flash-inco",
+      "difference": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "separates": false
+    }
+  ],
+  "tasks": {
+    "inco-context-count": {
+      "title": "Count context size correctly",
+      "repo": "grikomsn/inco-copilot-chat",
+      "fix": "455db19b11dec0416ecda6f776a728364cd53305",
+      "fix_url": "https://github.com/grikomsn/inco-copilot-chat/commit/455db19b11dec0416ecda6f776a728364cd53305",
+      "deciding_tests": 4,
+      "prompt": "Long agent sessions on Inco models in Copilot Chat die with a raw context window error. Copilot is supposed to compact the conversation before that happens, but it relies on our token counts (`provideTokenCount`) and those come out far too low for some messages:\n\n- thinking parts count as nothing, whether the value is one string or an array of segments\n- images count as a handful of tokens, both when attached directly and when a tool returns them\n- text data parts (`text/*` mime types) returned by a tool count as a placeholder instead of their content\n\nFix the counts. We only need an estimate: keep roughly 4 characters per token for text, and treat an image as roughly 1,000 tokens regardless of file size. Other binary data can stay negligible.\n\nAlso, when the service does reject a request because the context is full, the error should tell people what to do: run `/compact` in Copilot Chat, reduce attachments or tool output, or start a new chat. Keep the original message in the text and the original error as `cause`. The wording varies by model, I've seen:\n\n- `invalid params, context window exceeds limit`\n- `context_length_exceeded`\n- `maximum context length is 128000 tokens`\n- `prompt is too long: 150000 tokens`\n- `too many input tokens`\n\nOther failures (bad key, quota, `max_tokens` over the output limit, network errors) must stay as they are.",
+      "solved": {
+        "deepseek-flash-aiand": [
+          1,
+          1
+        ],
+        "glm-flash-aiand": [
+          1,
+          1
+        ],
+        "opus": [
+          1,
+          1
+        ],
+        "kimi-aiand": [
+          1,
+          1
+        ],
+        "glm-aiand": [
+          1,
+          1
+        ],
+        "glm-flash-inco": [
+          1,
+          1
+        ]
+      }
+    },
+    "opencode-parallel-tools": {
+      "title": "Parallel tool calls cut off",
+      "repo": "grikomsn/opencode-copilot-chat",
+      "fix": "00e6c7add62086ae5058c0e65a80a72d70447e92",
+      "fix_url": "https://github.com/grikomsn/opencode-copilot-chat/commit/00e6c7add62086ae5058c0e65a80a72d70447e92",
+      "deciding_tests": 4,
+      "prompt": "Chat turns sometimes abort when a model calls several tools in parallel. With models on the Responses API the turn dies halfway with `OpenCode stream ended with incomplete arguments for tool weather`, although the stream was fine and the rest of the arguments were still on their way. The gateway interleaves events, e.g. A delta, B delta, A done, B delta, B done.\n\nExpected in the stream parser (`src/transport/sse.ts`):\n\n- when one tool call completes, only that call is emitted, with its full arguments, right away\n- calls that are still streaming stay pending, get emitted when they complete, and are never emitted twice\n- a finished message item (`response.output_item.done` with a `message` item) doesn't emit or fail tool calls that are still streaming, even if their arguments so far happen to be valid JSON\n- anything still pending when the response completes is emitted then\n- a stream that really ends with incomplete arguments still fails with the error above\n\nRelated: on Chat Completions some gateways leave out `index` on tool call deltas and only repeat the tool `id`. Today those turn into broken fragments. They should end up as one call per id.",
+      "solved": {
+        "deepseek-flash-aiand": [
+          1,
+          1
+        ],
+        "glm-flash-aiand": [
+          1,
+          1
+        ],
+        "opus": [
+          1,
+          1
+        ],
+        "kimi-aiand": [
+          1,
+          1
+        ],
+        "glm-aiand": [
+          1,
+          1
+        ],
+        "glm-flash-inco": [
+          1,
+          1
+        ]
+      }
+    },
+    "pi-corrupt-catalog": {
+      "title": "Survive a corrupt saved catalogue",
+      "repo": "grikomsn/pi-provider-opencode-console",
+      "fix": "520c63a741e427d4045dc096bb531b35ed0b2344",
+      "fix_url": "https://github.com/grikomsn/pi-provider-opencode-console/commit/520c63a741e427d4045dc096bb531b35ed0b2344",
+      "deciding_tests": 4,
+      "prompt": "One bad row in pi's saved model catalog (`models-store.json`) takes down the whole extension. Pi validates every model we register and throws if `api` or `baseUrl` is unusable, so loading fails at startup. If it gets past that, the cache-only refresh (`allowNetwork: false`) hands the same stored rows back to pi and fails there too.\n\nDrop the bad rows and keep the good ones, in both places. A stored row is only usable if:\n\n- `id` and `baseUrl` are non-empty strings (whitespace only counts as empty)\n- `api` is either missing/null, in which case the provider's own `api` applies, or a non-empty string\n- it's a chat model: `type` is missing or `\"chat\"`\n\nAlso, a `models-store.json` that starts with a byte-order mark should load. Pi reads those fine, we treat the file as broken and end up with no models.\n\nSome existing refresh tests use stored rows without a `baseUrl`. Those rows aren't valid, so update the fixtures.",
+      "solved": {
+        "deepseek-flash-aiand": [
+          1,
+          1
+        ],
+        "glm-flash-aiand": [
+          1,
+          1
+        ],
+        "opus": [
+          1,
+          1
+        ],
+        "kimi-aiand": [
+          1,
+          1
+        ],
+        "glm-aiand": [
+          1,
+          1
+        ],
+        "glm-flash-inco": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "runs": [
+    {
+      "entry": "deepseek-flash-aiand",
+      "task": "inco-context-count",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 75.0,
+      "turns": 36,
+      "tokens": {
+        "input": 55746,
+        "output": 14133,
+        "cache_read": 484480,
+        "cache_write": 0
+      },
+      "cost_usd": 0.0348932,
+      "tool_calls": 35,
+      "tool_errors": 1,
+      "files_changed": 6,
+      "note": null
+    },
+    {
+      "entry": "glm-aiand",
+      "task": "inco-context-count",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 117.9,
+      "turns": 59,
+      "tokens": {
+        "input": 59447,
+        "output": 22269,
+        "cache_read": 1878656,
+        "cache_write": 0
+      },
+      "cost_usd": 0.7121198,
+      "tool_calls": 58,
+      "tool_errors": 1,
+      "files_changed": 8,
+      "note": null
+    },
+    {
+      "entry": "glm-flash-aiand",
+      "task": "inco-context-count",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 141.4,
+      "turns": 61,
+      "tokens": {
+        "input": 55281,
+        "output": 15825,
+        "cache_read": 1677440,
+        "cache_write": 0
+      },
+      "cost_usd": 0.06652785,
+      "tool_calls": 60,
+      "tool_errors": 0,
+      "files_changed": 7,
+      "note": null
+    },
+    {
+      "entry": "glm-flash-inco",
+      "task": "inco-context-count",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 78.5,
+      "turns": 60,
+      "tokens": {
+        "input": 35865,
+        "output": 22264,
+        "cache_read": 1789696,
+        "cache_write": 0
+      },
+      "cost_usd": 0.14040526,
+      "tool_calls": 58,
+      "tool_errors": 2,
+      "files_changed": 7,
+      "note": null
+    },
+    {
+      "entry": "kimi-aiand",
+      "task": "inco-context-count",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 125.6,
+      "turns": 55,
+      "tokens": {
+        "input": 56881,
+        "output": 13175,
+        "cache_read": 1312640,
+        "cache_write": 0
+      },
+      "cost_usd": 0.50804,
+      "tool_calls": 54,
+      "tool_errors": 0,
+      "files_changed": 7,
+      "note": null
+    },
+    {
+      "entry": "opus",
+      "task": "inco-context-count",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 121.1,
+      "turns": 8,
+      "tokens": {
+        "input": 12,
+        "output": 13964,
+        "cache_read": 257478,
+        "cache_write": 61509
+      },
+      "cost_usd": null,
+      "tool_calls": 7,
+      "tool_errors": 0,
+      "files_changed": 11,
+      "note": null
+    },
+    {
+      "entry": "deepseek-flash-aiand",
+      "task": "opencode-parallel-tools",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 82.7,
+      "turns": 14,
+      "tokens": {
+        "input": 43478,
+        "output": 16168,
+        "cache_read": 407296,
+        "cache_write": 0
+      },
+      "cost_usd": 0.03089012,
+      "tool_calls": 13,
+      "tool_errors": 0,
+      "files_changed": 3,
+      "note": null
+    },
+    {
+      "entry": "glm-aiand",
+      "task": "opencode-parallel-tools",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 126.4,
+      "turns": 18,
+      "tokens": {
+        "input": 51391,
+        "output": 25999,
+        "cache_read": 619520,
+        "cache_write": 0
+      },
+      "cost_usd": 0.341243,
+      "tool_calls": 17,
+      "tool_errors": 1,
+      "files_changed": 3,
+      "note": null
+    },
+    {
+      "entry": "glm-flash-aiand",
+      "task": "opencode-parallel-tools",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 145.0,
+      "turns": 17,
+      "tokens": {
+        "input": 48285,
+        "output": 22082,
+        "cache_read": 521088,
+        "cache_write": 0
+      },
+      "cost_usd": 0.03391639,
+      "tool_calls": 16,
+      "tool_errors": 0,
+      "files_changed": 3,
+      "note": null
+    },
+    {
+      "entry": "glm-flash-inco",
+      "task": "opencode-parallel-tools",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 86.2,
+      "turns": 19,
+      "tokens": {
+        "input": 18837,
+        "output": 27966,
+        "cache_read": 721152,
+        "cache_write": 0
+      },
+      "cost_usd": 0.07688622,
+      "tool_calls": 18,
+      "tool_errors": 0,
+      "files_changed": 3,
+      "note": null
+    },
+    {
+      "entry": "kimi-aiand",
+      "task": "opencode-parallel-tools",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 93.9,
+      "turns": 29,
+      "tokens": {
+        "input": 45045,
+        "output": 10441,
+        "cache_read": 667776,
+        "cache_write": 0
+      },
+      "cost_usd": 0.3280552,
+      "tool_calls": 28,
+      "tool_errors": 1,
+      "files_changed": 3,
+      "note": null
+    },
+    {
+      "entry": "opus",
+      "task": "opencode-parallel-tools",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 152.1,
+      "turns": 5,
+      "tokens": {
+        "input": 8,
+        "output": 16242,
+        "cache_read": 97058,
+        "cache_write": 61930
+      },
+      "cost_usd": null,
+      "tool_calls": 4,
+      "tool_errors": 0,
+      "files_changed": 3,
+      "note": null
+    },
+    {
+      "entry": "deepseek-flash-aiand",
+      "task": "pi-corrupt-catalog",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 37.6,
+      "turns": 22,
+      "tokens": {
+        "input": 61341,
+        "output": 5227,
+        "cache_read": 366464,
+        "cache_write": 0
+      },
+      "cost_usd": 0.02886778,
+      "tool_calls": 21,
+      "tool_errors": 1,
+      "files_changed": 4,
+      "note": null
+    },
+    {
+      "entry": "glm-aiand",
+      "task": "pi-corrupt-catalog",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 85.5,
+      "turns": 44,
+      "tokens": {
+        "input": 71169,
+        "output": 13515,
+        "cache_read": 1963392,
+        "cache_write": 0
+      },
+      "cost_usd": 0.7142466,
+      "tool_calls": 43,
+      "tool_errors": 2,
+      "files_changed": 5,
+      "note": null
+    },
+    {
+      "entry": "glm-flash-aiand",
+      "task": "pi-corrupt-catalog",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 72.9,
+      "turns": 30,
+      "tokens": {
+        "input": 56132,
+        "output": 7752,
+        "cache_read": 1005568,
+        "cache_write": 0
+      },
+      "cost_usd": 0.042462839999999995,
+      "tool_calls": 29,
+      "tool_errors": 1,
+      "files_changed": 4,
+      "note": null
+    },
+    {
+      "entry": "glm-flash-inco",
+      "task": "pi-corrupt-catalog",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 42.0,
+      "turns": 34,
+      "tokens": {
+        "input": 50844,
+        "output": 8562,
+        "cache_read": 1369088,
+        "cache_write": 0
+      },
+      "cost_usd": 0.10596048,
+      "tool_calls": 33,
+      "tool_errors": 1,
+      "files_changed": 4,
+      "note": null
+    },
+    {
+      "entry": "kimi-aiand",
+      "task": "pi-corrupt-catalog",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 114.5,
+      "turns": 52,
+      "tokens": {
+        "input": 82177,
+        "output": 11529,
+        "cache_read": 1382016,
+        "cache_write": 0
+      },
+      "cost_usd": 0.5560472,
+      "tool_calls": 51,
+      "tool_errors": 2,
+      "files_changed": 4,
+      "note": null
+    },
+    {
+      "entry": "opus",
+      "task": "pi-corrupt-catalog",
+      "pass": true,
+      "status": "done",
+      "failed": {
+        "typecheck": false,
+        "tests": []
+      },
+      "wall_seconds": 75.4,
+      "turns": 14,
+      "tokens": {
+        "input": 13,
+        "output": 8391,
+        "cache_read": 289433,
+        "cache_write": 64642
+      },
+      "cost_usd": null,
+      "tool_calls": 13,
+      "tool_errors": 0,
+      "files_changed": 5,
+      "note": null
+    }
+  ]
+}

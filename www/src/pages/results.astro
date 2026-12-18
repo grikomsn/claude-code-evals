@@ -10,6 +10,8 @@ import { EvaStatTile } from '@/components/evangelion/sync/stat-tile';
 import { candidates, compare, entries, repos, results, tasks, unanimous } from '@/lib/data';
 import { duration, integer, list, percent, usd } from '@/lib/format';
 import { allRows } from '@/lib/rows';
+import { allPassed, pilot, pilotEntries, pilotTasks } from '@/lib/pilot';
+import { href } from '@/lib/site';
 import { reasons } from '@/lib/verdict';
 
 const pairs = candidates.flatMap((a, i) => candidates.slice(i + 1).map((b) => {
@@ -37,6 +39,24 @@ const modelRows = entries.map((e) => ({
     behaviour: [e.mean_tool_errors.toFixed(1), String(e.permission_denials), String(e.api_retries), String(e.deleted_tests)],
   },
 }));
+// Models that ran only in the pilot, and how their cost per solved task compares with the cheapest model.
+const pilotOnly = pilotEntries.filter((e) => !results.entries[e.id]);
+const cheapest = pilotEntries.find((e) => !e.reference)!;
+const times = (e: (typeof pilotEntries)[number]) => Math.round((e.cost_per_solved_usd ?? 0) / cheapest.cost_per_solved_usd!);
+const pilotTabs = [
+  { id: 'outcome', label: 'Outcome', columns: ['Solved', 'Cost per solved', 'Median time'] },
+  { id: 'cost', label: 'Cost and behaviour', columns: ['Total cost', 'Output tokens per run', 'Tool errors per run'] },
+];
+const pilotRows = pilotEntries.map((e) => ({
+  label: results.entries[e.id] ? e.label : `${e.label} (pilot only)`,
+  model: e.model,
+  reference: e.reference,
+  cells: {
+    outcome: [`${e.solved}/${e.runs}`, usd(e.cost_per_solved_usd), duration(e.median_seconds)],
+    cost: [total(e.cost_usd), integer(e.mean_output_tokens), e.mean_tool_errors.toFixed(1)],
+  },
+}));
+
 const tiles = [
   { label: 'Runs', value: integer(results.runs.length), caption: `${results.runs.filter((r) => r.pass).length} solved` },
   { label: 'Tasks', value: String(tasks.length), caption: `from ${repos.length} repos` },
@@ -86,6 +106,25 @@ const tiles = [
         </p>
       </div>
       <TaskGrid />
+    </div>
+  </section>
+
+  <section class="section" id="pilot">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2">The pilot: {pilotOnly.length} more models on {pilotTasks.length} small tasks</h2>
+        <p class="lede">
+          Before the full run, {pilotEntries.length} models each ran {pilotTasks.length} small tasks once.{' '}
+          {allPassed ? 'Every run passed, so the pilot ranks nothing, but it does show cost.' : 'Not every run passed.'}{' '}
+          {list(pilotOnly.map((e) => e.label))} ran only here. Per solved task they cost{' '}
+          {list(pilotOnly.filter((e) => !e.reference).map((e) => String(times(e))))} times as much as {cheapest.label}.
+        </p>
+      </div>
+      <ModelTabs client:idle tabs={pilotTabs} rows={pilotRows} />
+      <p class="small">
+        Tasks: {list(pilotTasks)}. One run per model and task, on Claude Code {list(pilot.claude_code_versions)}, scored with the same tests as the full run.
+        <a class="link" href={href('/data/pilot.json')}>Download the pilot data</a>
+      </p>
     </div>
   </section>
 

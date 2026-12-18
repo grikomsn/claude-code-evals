@@ -30,6 +30,21 @@ Four checks in three tasks were corrected after the run, because they rejected r
 
 [`data/full.json`](data/full.json) holds every run: result, failed tests, tokens, cost and time.
 
+### Pilot
+
+Before the full run, six models each ran three small tasks once (2026-12-17). Every run passed, so the pilot ranks nothing, but it does show cost. Kimi K3.1 Pro, GLM-5.3 and GLM-5.3-Flash on Inco ran only here.
+
+| Model | Passed | Cost per solved task | Median time |
+|---|---|---|---|
+| DeepSeek V4.1 Flash | 3/3 | $0.032 | 1.2 min |
+| GLM-5.3-Flash | 3/3 | $0.048 | 2.4 min |
+| GLM-5.3-Flash on Inco | 3/3 | $0.11 | 1.3 min |
+| Kimi K3.1 Pro | 3/3 | $0.46 | 1.9 min |
+| GLM-5.3 | 3/3 | $0.59 | 2.0 min |
+| Claude Opus 5.5 (reference) | 3/3 | Claude plan | 2.0 min |
+
+[`data/pilot.json`](data/pilot.json) holds these runs, rescored with the current tests.
+
 ## Run it
 
 You need macOS on Apple silicon (runs rely on APFS clones and `sandbox-exec`), Claude Code, Python 3, Node, Bun and `git`. The harness has no Python dependencies.
